@@ -1,1471 +1,1127 @@
 <!DOCTYPE html>
-<html lang="ar" dir="rtl">
+<html lang="ar" dir="rtl" data-theme="emerald">
 <head>
   <meta charset="UTF-8" />
-  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>ميزان — المحاسبة اليومية وتثبيت الأوزان المرجعية</title>
-  <script src="https://cdn.tailwindcss.com"></script>
-  <link rel="preconnect" href="https://fonts.googleapis.com" />
-  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-  <link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans+Arabic:wght@400;500;600;700&display=swap" rel="stylesheet" />
-  <script>
-    tailwind.config = {
-      theme: {
-        extend: {
-          fontFamily: {
-            sans: ['"IBM Plex Sans Arabic"', 'system-ui', 'sans-serif'],
-          },
-          colors: {
-            mizan: {
-              bg: '#f7f5f0',
-              surface: '#ffffff',
-              subtle: '#efece4',
-              ink: '#18221e',
-              muted: '#5c6862',
-              primary: '#14532d',
-              primarySoft: '#dcfce7',
-              accent: '#9a6b1f',
-              accentSoft: '#fef3c7',
-              danger: '#991b1b',
-              dangerSoft: '#fee2e2',
-              border: '#e2ddd2',
-            },
-          },
-        },
-      },
-    };
-  </script>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
+  <meta name="theme-color" content="#0F766E" id="meta-theme-color" />
+  <title>ميزان — المحاسبة اليومية</title>
+  <link rel="manifest" href="manifest.json" />
+  <link rel="icon" type="image/png" href="icons/icon-192.png" />
+  <link rel="apple-touch-icon" href="icons/icon-192.png" />
   <style>
+    :root, [data-theme="emerald"] {
+      --primary: #0F766E;
+      --primary-dark: #115E59;
+      --primary-soft: #CCFBF1;
+      --accent: #D97706;
+      --bg: #F8FAFC;
+      --card: #FFFFFF;
+      --text: #0F172A;
+      --muted: #64748B;
+      --border: #E2E8F0;
+      --danger: #DC2626;
+      --success: #16A34A;
+    }
+    [data-theme="sapphire"] {
+      --primary: #1E40AF;
+      --primary-dark: #1E3A8A;
+      --primary-soft: #DBEAFE;
+      --accent: #0284C7;
+      --bg: #F8FAFC;
+      --card: #FFFFFF;
+      --text: #0F172A;
+      --muted: #64748B;
+      --border: #E2E8F0;
+    }
+    [data-theme="olive"] {
+      --primary: #3F6212;
+      --primary-dark: #365314;
+      --primary-soft: #ECFCCB;
+      --accent: #B45309;
+      --bg: #FAF9F5;
+      --card: #FFFFFF;
+      --text: #1C1917;
+      --muted: #57534E;
+      --border: #E7E5E4;
+    }
+    [data-theme="burgundy"] {
+      --primary: #881337;
+      --primary-dark: #4C0519;
+      --primary-soft: #FFE4E6;
+      --accent: #CA8A04;
+      --bg: #FFFBFB;
+      --card: #FFFFFF;
+      --text: #1F2937;
+      --muted: #6B7280;
+      --border: #F3E8EA;
+    }
+    [data-theme="violet"] {
+      --primary: #5B21B6;
+      --primary-dark: #4C1D95;
+      --primary-soft: #EDE9FE;
+      --accent: #7C3AED;
+      --bg: #FAF8FF;
+      --card: #FFFFFF;
+      --text: #1E1B4B;
+      --muted: #64748B;
+      --border: #E9E5F5;
+    }
+    [data-theme="sand"] {
+      --primary: #78350F;
+      --primary-dark: #451A03;
+      --primary-soft: #FEF3C7;
+      --accent: #D97706;
+      --bg: #FDFBF7;
+      --card: #FFFFFF;
+      --text: #292524;
+      --muted: #78716C;
+      --border: #EFECE6;
+    }
+    [data-theme="dark-navy"] {
+      --primary: #14B8A6;
+      --primary-dark: #0D9488;
+      --primary-soft: #134E4A;
+      --accent: #FBBF24;
+      --bg: #0F172A;
+      --card: #1E293B;
+      --text: #F8FAFC;
+      --muted: #94A3B8;
+      --border: #334155;
+    }
+    [data-theme="dark-charcoal"] {
+      --primary: #F59E0B;
+      --primary-dark: #D97706;
+      --primary-soft: #451A03;
+      --accent: #34D399;
+      --bg: #18181B;
+      --card: #27272A;
+      --text: #FAFAFA;
+      --muted: #A1A1AA;
+      --border: #3F3F46;
+    }
+
+    * { box-sizing: border-box; -webkit-tap-highlight-color: transparent; }
     body {
-      font-family: 'IBM Plex Sans Arabic', system-ui, sans-serif;
-      background-color: #f7f5f0;
-      color: #18221e;
+      margin: 0;
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Tahoma, Arial, sans-serif;
+      background: var(--bg);
+      color: var(--text);
+      padding-bottom: 84px;
+      transition: background 0.25s, color 0.25s;
     }
 
-    .tabular-nums {
-      font-variant-numeric: tabular-nums;
+    /* Header */
+    .app-header {
+      background: linear-gradient(135deg, var(--primary), var(--primary-dark));
+      color: #fff;
+      padding: 16px 18px 20px;
+      border-bottom-left-radius: 22px;
+      border-bottom-right-radius: 22px;
+      box-shadow: 0 4px 14px rgba(0,0,0,0.12);
+      position: sticky;
+      top: 0;
+      z-index: 30;
+    }
+    .header-top {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+    }
+    .brand {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+    }
+    .brand-logo {
+      width: 40px;
+      height: 40px;
+      border-radius: 12px;
+      background: rgba(255,255,255,0.14);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      padding: 5px;
+    }
+    .brand h1 {
+      margin: 0;
+      font-size: 1.25rem;
+      font-weight: 800;
+      letter-spacing: 0.2px;
+    }
+    .brand span {
+      display: block;
+      font-size: 0.76rem;
+      opacity: 0.88;
+    }
+    .user-chip {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      background: rgba(255,255,255,0.16);
+      padding: 5px 10px 5px 6px;
+      border-radius: 999px;
+      font-size: 0.82rem;
+      cursor: pointer;
+    }
+    .user-chip img {
+      width: 28px;
+      height: 28px;
+      border-radius: 50%;
+      object-fit: cover;
+      background: #fff;
     }
 
-    .score-ring-circle {
-      transition: stroke-dashoffset 0.55s cubic-bezier(0.22, 1, 0.36, 1), stroke 0.3s ease;
+    /* Container & Cards */
+    .container {
+      max-width: 640px;
+      margin: 0 auto;
+      padding: 14px;
+    }
+    .card {
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: 18px;
+      padding: 16px;
+      margin-bottom: 14px;
+      box-shadow: 0 2px 8px rgba(0,0,0,0.03);
+    }
+    .card-title {
+      font-size: 1rem;
+      font-weight: 700;
+      margin: 0 0 12px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
     }
 
-    ::-webkit-scrollbar {
-      width: 8px;
+    /* Date Bar & Score */
+    .date-bar {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+    }
+    .date-bar input[type="date"] {
+      background: var(--bg);
+      color: var(--text);
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      padding: 7px 10px;
+      font-family: inherit;
+      font-size: 0.9rem;
+    }
+    .score-box {
+      display: flex;
+      align-items: center;
+      gap: 14px;
+      margin-top: 12px;
+    }
+    .score-ring {
+      width: 68px;
+      height: 68px;
+      border-radius: 50%;
+      background: conic-gradient(var(--primary) calc(var(--pct, 0) * 1%), var(--border) 0);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      flex-shrink: 0;
+    }
+    .score-ring-inner {
+      width: 54px;
+      height: 54px;
+      border-radius: 50%;
+      background: var(--card);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-weight: 800;
+      font-size: 0.95rem;
+      color: var(--primary);
+    }
+    .progress-track {
+      width: 100%;
       height: 8px;
+      background: var(--border);
+      border-radius: 99px;
+      overflow: hidden;
+      margin-top: 6px;
     }
-    ::-webkit-scrollbar-track {
-      background: #efece4;
+    .progress-fill {
+      height: 100%;
+      background: var(--primary);
+      border-radius: 99px;
+      transition: width 0.3s ease;
     }
-    ::-webkit-scrollbar-thumb {
-      background: #c8c1b2;
-      border-radius: 9999px;
+
+    /* Checklist Items */
+    .task-item {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding: 11px 12px;
+      border: 1px solid var(--border);
+      border-radius: 13px;
+      margin-bottom: 8px;
+      cursor: pointer;
+      transition: all 0.18s;
+      user-select: none;
     }
-    ::-webkit-scrollbar-thumb:hover {
-      background: #a9a08e;
+    .task-item.done {
+      background: var(--primary-soft);
+      border-color: var(--primary);
     }
+    [data-theme="dark-navy"] .task-item.done,
+    [data-theme="dark-charcoal"] .task-item.done {
+      background: rgba(20, 184, 166, 0.16);
+    }
+    .task-left {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+    }
+    .check-circle {
+      width: 22px;
+      height: 22px;
+      border-radius: 50%;
+      border: 2px solid var(--muted);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 13px;
+      color: #fff;
+      flex-shrink: 0;
+    }
+    .task-item.done .check-circle {
+      background: var(--primary);
+      border-color: var(--primary);
+    }
+    .weight-badge {
+      font-size: 0.75rem;
+      font-weight: 700;
+      padding: 3px 8px;
+      border-radius: 8px;
+      background: var(--bg);
+      color: var(--muted);
+      border: 1px solid var(--border);
+    }
+
+    /* Buttons & Inputs */
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 7px;
+      padding: 10px 14px;
+      border-radius: 12px;
+      border: none;
+      font-family: inherit;
+      font-size: 0.9rem;
+      font-weight: 700;
+      cursor: pointer;
+      transition: opacity 0.2s, transform 0.1s;
+    }
+    .btn:active { transform: scale(0.98); }
+    .btn-primary { background: var(--primary); color: #fff; }
+    .btn-outline { background: transparent; color: var(--primary); border: 1.5px solid var(--primary); }
+    .btn-ghost { background: var(--bg); color: var(--text); border: 1px solid var(--border); }
+    .btn-danger { background: #FEE2E2; color: #B91C1C; }
+    .btn-block { width: 100%; }
+
+    .field { margin-bottom: 12px; }
+    .field label {
+      display: block;
+      font-size: 0.84rem;
+      font-weight: 700;
+      margin-bottom: 5px;
+      color: var(--muted);
+    }
+    .input {
+      width: 100%;
+      padding: 10px 12px;
+      border-radius: 12px;
+      border: 1px solid var(--border);
+      background: var(--bg);
+      color: var(--text);
+      font-family: inherit;
+      font-size: 0.95rem;
+    }
+
+    /* Gender Selector Cards (Modern Flat Editorial Avatars) */
+    .gender-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 12px;
+    }
+    .gender-card {
+      border: 2px solid var(--border);
+      border-radius: 16px;
+      padding: 12px;
+      text-align: center;
+      cursor: pointer;
+      background: var(--bg);
+      transition: all 0.2s;
+    }
+    .gender-card.selected {
+      border-color: var(--primary);
+      background: var(--primary-soft);
+    }
+    [data-theme="dark-navy"] .gender-card.selected,
+    [data-theme="dark-charcoal"] .gender-card.selected {
+      background: rgba(20, 184, 166, 0.16);
+    }
+    .gender-card img {
+      width: 72px;
+      height: 72px;
+      border-radius: 50%;
+      display: block;
+      margin: 0 auto 8px;
+      object-fit: cover;
+    }
+    .gender-card span {
+      font-weight: 800;
+      font-size: 0.92rem;
+    }
+
+    /* Theme Swatches (8 themes) */
+    .theme-grid {
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 10px;
+    }
+    .theme-swatch {
+      border: 2px solid var(--border);
+      border-radius: 14px;
+      padding: 8px 4px;
+      text-align: center;
+      cursor: pointer;
+      background: var(--bg);
+      font-size: 0.76rem;
+      font-weight: 700;
+    }
+    .theme-swatch.active {
+      border-color: var(--primary);
+      box-shadow: 0 0 0 2px var(--primary-soft);
+    }
+    .swatch-dot {
+      width: 28px;
+      height: 28px;
+      border-radius: 50%;
+      margin: 0 auto 5px;
+      border: 2px solid rgba(255,255,255,0.8);
+      box-shadow: 0 2px 5px rgba(0,0,0,0.15);
+    }
+
+    /* Safe Account Switcher Box */
+    .switch-panel {
+      margin-top: 12px;
+      padding: 14px;
+      border-radius: 14px;
+      border: 1.5px dashed var(--primary);
+      background: var(--bg);
+    }
+    .active-session-banner {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      background: var(--primary-soft);
+      color: var(--primary-dark);
+      padding: 8px 12px;
+      border-radius: 10px;
+      font-size: 0.82rem;
+      font-weight: 700;
+      margin-bottom: 10px;
+    }
+    [data-theme="dark-navy"] .active-session-banner,
+    [data-theme="dark-charcoal"] .active-session-banner {
+      color: var(--text);
+      background: rgba(20, 184, 166, 0.2);
+    }
+
+    /* Stats Bars */
+    .stat-row {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      margin-bottom: 10px;
+      font-size: 0.85rem;
+    }
+    .stat-label { width: 92px; flex-shrink: 0; font-weight: 700; }
+    .stat-bar-wrap { flex: 1; height: 10px; background: var(--border); border-radius: 99px; overflow: hidden; }
+    .stat-bar-val { height: 100%; background: var(--primary); border-radius: 99px; }
+
+    /* Bottom Navigation */
+    .bottom-nav {
+      position: fixed;
+      bottom: 0;
+      left: 0;
+      right: 0;
+      background: var(--card);
+      border-top: 1px solid var(--border);
+      display: flex;
+      justify-content: space-around;
+      padding: 8px 6px calc(8px + env(safe-area-inset-bottom));
+      z-index: 40;
+    }
+    .nav-btn {
+      background: none;
+      border: none;
+      color: var(--muted);
+      font-family: inherit;
+      font-size: 0.76rem;
+      font-weight: 700;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 4px;
+      cursor: pointer;
+      padding: 4px 12px;
+      border-radius: 12px;
+    }
+    .nav-btn.active {
+      color: var(--primary);
+      background: var(--primary-soft);
+    }
+    [data-theme="dark-navy"] .nav-btn.active,
+    [data-theme="dark-charcoal"] .nav-btn.active {
+      background: rgba(20, 184, 166, 0.16);
+    }
+
+    .view { display: none; }
+    .view.active { display: block; }
+    .status-msg {
+      margin-top: 10px;
+      padding: 9px 12px;
+      border-radius: 10px;
+      font-size: 0.83rem;
+      font-weight: 600;
+      display: none;
+    }
+    .status-msg.show { display: block; }
+    .status-ok { background: #DCFCE7; color: #166534; }
+    .status-err { background: #FEE2E2; color: #991B1B; }
+    .status-info { background: #E0F2FE; color: #075985; }
   </style>
 </head>
-<body class="min-h-screen bg-mizan-bg text-mizan-ink antialiased selection:bg-mizan-primary selection:text-white">
-  <!-- App Root Container -->
-  <div id="app" class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-6 sm:py-8"></div>
+<body>
 
-  <!-- Toast / Status Banner Container -->
-  <div id="toast-container" class="fixed bottom-5 left-5 right-5 sm:left-auto sm:right-6 sm:w-96 z-50 pointer-events-none space-y-2"></div>
+  <!-- Header -->
+  <header class="app-header">
+    <div class="header-top">
+      <div class="brand">
+        <!-- 1-A First-of-the-month Crescent SVG Icon -->
+        <div class="brand-logo" aria-hidden="true">
+          <svg width="28" height="28" viewBox="0 0 64 64" fill="none">
+            <path d="M35 8C47.5 9.8 56 20.5 56 33.2C56 47.2 44.6 58.5 30.6 58.5C21.2 58.5 13 53.4 8.6 45.8C12.2 47.4 16.2 48.2 20.4 48.2C36.4 48.2 49.4 35.2 49.4 19.2C49.4 15.1 48.5 11.2 47 7.7C43.2 7.5 39.1 7.6 35 8Z" fill="#FEF3C7"/>
+          </svg>
+        </div>
+        <div>
+          <h1>ميزان</h1>
+          <span>محاسبة النفس والتزكية اليومية</span>
+        </div>
+      </div>
+
+      <div class="user-chip" onclick="switchTab('account')">
+        <img id="header-avatar" src="icons/avatar-man.png" alt="الصورة الشخصية" />
+        <span id="header-username">حساب محلي</span>
+      </div>
+    </div>
+  </header>
+
+  <main class="container">
+    <!-- TAB 1: DAILY MUHASABAH -->
+    <section id="view-daily" class="view active">
+      <div class="card">
+        <div class="date-bar">
+          <div>
+            <strong style="font-size:0.95rem;">سجل اليوم</strong>
+            <div id="hijri-hint" style="font-size:0.78rem; color:var(--muted);">راجِع يومك بهدوء وصدق</div>
+          </div>
+          <input type="date" id="selected-date" />
+        </div>
+
+        <div class="score-box">
+          <div class="score-ring" id="score-ring" style="--pct:0;">
+            <div class="score-ring-inner" id="score-pct">0%</div>
+          </div>
+          <div style="flex:1;">
+            <div style="display:flex; justify-content:space-between; font-size:0.85rem; font-weight:700;">
+              <span>نسبة الإنجاز اليومي</span>
+              <span id="score-points">0 / 100</span>
+            </div>
+            <div class="progress-track">
+              <div class="progress-fill" id="score-bar" style="width:0%;"></div>
+            </div>
+            <div id="score-remark" style="font-size:0.78rem; color:var(--muted); margin-top:6px;">ابدأ بتحديد ما وفّقك الله إليه اليوم</div>
+          </div>
+        </div>
+      </div>
+
+      <div id="categories-container"></div>
+
+      <div class="card">
+        <div class="card-title">خاطرة أو وقفة محاسبة (اختياري)</div>
+        <textarea id="daily-note" class="input" rows="2" placeholder="اكتب ملاحظة لنفسك أو ما تنوي تحسينه غداً..."></textarea>
+      </div>
+    </section>
+
+    <!-- TAB 2: STATS -->
+    <section id="view-stats" class="view">
+      <div class="card">
+        <div class="card-title">
+          <span>ملخص الالتزام (آخر 7 أيام)</span>
+          <span id="avg-7d" style="color:var(--primary); font-size:0.95rem;">0%</span>
+        </div>
+        <div id="stats-7d-bars"></div>
+      </div>
+
+      <div class="card">
+        <div class="card-title">الأداء حسب المجالات</div>
+        <div id="stats-cat-bars"></div>
+      </div>
+    </section>
+
+    <!-- TAB 3: ACCOUNT, THEMES & SYNC -->
+    <section id="view-account" class="view">
+      <!-- Profile Card -->
+      <div class="card" id="profile-card">
+        <div class="card-title">
+          <span>ملف المستخدم</span>
+          <span id="profile-badge" style="font-size:0.76rem; color:var(--primary); background:var(--primary-soft); padding:3px 9px; border-radius:99px;">نشط</span>
+        </div>
+
+        <div class="field">
+          <label>اختر الصورة التعبيرية</label>
+          <div class="gender-grid">
+            <div class="gender-card selected" id="gender-male" onclick="selectGender('male')">
+              <img src="icons/avatar-man.png" alt="رجل" />
+              <span>رجل</span>
+            </div>
+            <div class="gender-card" id="gender-female" onclick="selectGender('female')">
+              <img src="icons/avatar-woman.png" alt="امرأة" />
+              <span>امرأة</span>
+            </div>
+          </div>
+        </div>
+
+        <div class="field">
+          <label>اسم المستخدم (المعرّف السحابي)</label>
+          <input type="text" id="acc-username" class="input" placeholder="مثال: abdullah" />
+        </div>
+
+        <div class="field">
+          <label>رمز المرور / كلمة السر للمزامنة</label>
+          <input type="password" id="acc-password" class="input" placeholder="••••••" />
+        </div>
+
+        <button class="btn btn-primary btn-block" onclick="saveProfile()">حفظ بيانات الحساب</button>
+      </div>
+
+      <!-- Cloud Sync & Safe Account Switcher Card -->
+      <div class="card">
+        <div class="card-title">
+          <span>المزامنة السحابية</span>
+          <span id="last-sync-label" style="font-size:0.75rem; color:var(--muted);">لم تتم المزامنة بعد</span>
+        </div>
+
+        <div style="display:flex; gap:8px; flex-wrap:wrap;">
+          <button class="btn btn-primary" style="flex:1;" onclick="syncNow()">
+            <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><path d="M21 12a9 9 0 0 0-9-9 9.75 9.75 0 0 0-6.74 2.74L3 8"/><path d="M3 3v5h5"/><path d="M3 12a9 9 0 0 0 9 9 9.75 9.75 0 0 0 6.74-2.74L21 16"/><path d="M16 16h5v5"/></svg>
+            مزامنة الآن
+          </button>
+
+          <!-- Additional Account Switch Icon Button -->
+          <button class="btn btn-outline" id="btn-toggle-switch" onclick="toggleAccountSwitcher()" title="تبديل الحساب">
+            <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><path d="M16 21v-2a4 4 0 0 0-4-4H6a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/><path d="M19 8l3 3-3 3"/><path d="M22 11h-6"/></svg>
+            تبديل الحساب
+          </button>
+        </div>
+
+        <!-- Safe Non-Destructive Account Switch Panel -->
+        <div id="account-switch-panel" class="switch-panel" style="display:none;">
+          <div class="active-session-banner">
+            <span>حسابك الحالي محفوظ: <strong id="current-session-name">—</strong></span>
+            <span>آمن</span>
+          </div>
+          <p style="margin:0 0 10px; font-size:0.8rem; color:var(--muted);">
+            أدخل بيانات الحساب الآخر لاسترداده، أو اضغط «الرجوع لحسابي» لإلغاء التبديل دون فقدان أي بيانات.
+          </p>
+          <div class="field">
+            <label>اسم الحساب الآخر</label>
+            <input type="text" id="switch-username" class="input" placeholder="اكتب اسم الحساب الآخر..." />
+          </div>
+          <div class="field">
+            <label>كلمة المرور</label>
+            <input type="password" id="switch-password" class="input" placeholder="كلمة مرور الحساب الآخر..." />
+          </div>
+          <div style="display:flex; gap:8px;">
+            <button class="btn btn-primary" style="flex:1;" onclick="confirmAccountSwitch()">تأكيد التبديل والاسترداد</button>
+            <button class="btn btn-ghost" style="flex:1;" onclick="cancelAccountSwitch()">الرجوع لحسابي</button>
+          </div>
+        </div>
+
+        <div id="sync-status" class="status-msg"></div>
+      </div>
+
+      <!-- 8 App Color Themes Card -->
+      <div class="card">
+        <div class="card-title">
+          <span>مظهر وألوان التطبيق (8 سمات)</span>
+        </div>
+        <div class="theme-grid" id="theme-grid"></div>
+      </div>
+    </section>
+  </main>
+
+  <!-- Bottom Navigation -->
+  <nav class="bottom-nav">
+    <button class="nav-btn active" id="nav-daily" onclick="switchTab('daily')">
+      <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><path d="M9 11l3 3L22 4"/><path d="M21 12v7a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h11"/></svg>
+      <span>اليوم</span>
+    </button>
+    <button class="nav-btn" id="nav-stats" onclick="switchTab('stats')">
+      <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><line x1="18" y1="20" x2="18" y2="10"/><line x1="12" y1="20" x2="12" y2="4"/><line x1="6" y1="20" x2="6" y2="14"/></svg>
+      <span>الإحصاءات</span>
+    </button>
+    <button class="nav-btn" id="nav-account" onclick="switchTab('account')">
+      <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><circle cx="12" cy="8" r="4"/><path d="M20 21a8 8 0 0 0-16 0"/></svg>
+      <span>حسابي</span>
+    </button>
+  </nav>
 
   <script>
-    /**
-     * =========================================================================
-     * 1. الكائن المرجعي الثابت والمُجمَّد (CANONICAL_MIZAN_CONFIG)
-     * يُمنع تعديل أي وزن أو بند أو خيار أثناء التشغيل، ويُفحص تلقائيًا عند البدء.
-     * =========================================================================
-     */
-    const deepFreeze = (obj) => {
-      if (obj === null || typeof obj !== 'object') return obj;
-      Object.keys(obj).forEach((key) => {
-        deepFreeze(obj[key]);
-      });
-      return Object.freeze(obj);
+    // Pre-configured Cloud Connection (with proper headers for Supabase REST API)
+    const DEFAULT_CLOUD_CONFIG = {
+      url: "https://YOUR_PROJECT_ID.supabase.co",
+      key: "sb_publishable_k8brVM_uVzfcAIStKBjcig_Z8NGLO-o",
+      table: "muhasabah_users"
     };
 
-    const RAW_CANONICAL_CONFIG = {
-      appName: 'ميزان',
-      version: '2.0.1-canonical-locked',
-      totalGrossTarget: 100,
+    const THEMES = [
+      { id: "emerald", name: "زمردي هادئ", color: "#0F766E" },
+      { id: "sapphire", name: "أزرق ليلي", color: "#1E40AF" },
+      { id: "olive", name: "زيتوني دافئ", color: "#3F6212" },
+      { id: "burgundy", name: "عنّابي وقور", color: "#881337" },
+      { id: "violet", name: "بنفسجي هادئ", color: "#5B21B6" },
+      { id: "sand", name: "رملي ذهبي", color: "#78350F" },
+      { id: "dark-navy", name: "داكن كحلي", color: "#0F172A" },
+      { id: "dark-charcoal", name: "فحمي دافئ", color: "#18181B" }
+    ];
 
-      // الأوزان المعتمدة بدقة (المجموع = 100%)
-      categories: [
-        {
-          id: 'five_prayers',
-          title: 'الصلوات الخمس',
-          subtitle: '10% لكل صلاة — المجموع 50%',
-          totalWeight: 50,
-          exemptibleByExcuse: true,
-          items: [
-            { id: 'fajr', label: 'صلاة الفجر', weight: 10, exemptibleByExcuse: true },
-            { id: 'dhuhr', label: 'صلاة الظهر', weight: 10, exemptibleByExcuse: true },
-            { id: 'asr', label: 'صلاة العصر', weight: 10, exemptibleByExcuse: true },
-            { id: 'maghrib', label: 'صلاة المغرب', weight: 10, exemptibleByExcuse: true },
-            { id: 'isha', label: 'صلاة العشاء', weight: 10, exemptibleByExcuse: true },
-          ],
-        },
-        {
-          id: 'rawatib_sunnah',
-          title: 'السنن الرواتب',
-          subtitle: 'سنة الفجر 4% + (الظهر، المغرب، العشاء) 2% لكل منها — المجموع 10%',
-          totalWeight: 10,
-          exemptibleByExcuse: true,
-          items: [
-            { id: 'sunnah_fajr', label: 'سنة الفجر القبلية', weight: 4, exemptibleByExcuse: true },
-            { id: 'sunnah_dhuhr', label: 'سنة الظهر الراتبة', weight: 2, exemptibleByExcuse: true },
-            { id: 'sunnah_maghrib', label: 'سنة المغرب البعدية', weight: 2, exemptibleByExcuse: true },
-            { id: 'sunnah_isha', label: 'سنة العشاء البعدية', weight: 2, exemptibleByExcuse: true },
-          ],
-        },
-        {
-          id: 'morning_adhkar',
-          title: 'أذكار الصباح',
-          subtitle: 'محافظة يومية — 10%',
-          totalWeight: 10,
-          exemptibleByExcuse: false,
-          items: [
-            { id: 'adhkar_morning_main', label: 'إتمام أذكار الصباح', weight: 10, exemptibleByExcuse: false },
-          ],
-        },
-        {
-          id: 'evening_adhkar',
-          title: 'أذكار المساء',
-          subtitle: 'محافظة يومية — 10%',
-          totalWeight: 10,
-          exemptibleByExcuse: false,
-          items: [
-            { id: 'adhkar_evening_main', label: 'إتمام أذكار المساء', weight: 10, exemptibleByExcuse: false },
-          ],
-        },
-        {
-          id: 'witr_prayer',
-          title: 'صلاة الوتر',
-          subtitle: 'قيام الليل والوتر — 10%',
-          totalWeight: 10,
-          exemptibleByExcuse: true,
-          items: [
-            { id: 'witr_main', label: 'أداء صلاة الوتر', weight: 10, exemptibleByExcuse: true },
-          ],
-        },
-        {
-          id: 'misc_worship',
-          title: 'الطاعات المتفرقة',
-          subtitle: 'قرآن، صدقة، ذكر، صلة، بر — 10%',
-          totalWeight: 10,
-          exemptibleByExcuse: false,
-          items: [
-            { id: 'misc_main', label: 'أداء ورد الطاعات المتفرقة اليومية', weight: 10, exemptibleByExcuse: false },
-          ],
-        },
-      ],
-
-      // خيارات الجنس والعذر الشرعي
-      customizationOptions: {
-        gender: [
-          { value: 'male', label: 'ذكر', note: 'تفعيل خيارات التخصيص للذكر' },
-          { value: 'female', label: 'أنثى', note: 'إتاحة خيار العذر الشرعي والشفافية الكاملة في الحساب' },
-        ],
-        excuseMode: {
-          exemptCategoryIds: ['five_prayers', 'rawatib_sunnah', 'witr_prayer'],
-        },
+    const CATEGORIES = [
+      {
+        id: "faraid",
+        title: "الصلوات المكتوبة",
+        items: [
+          { id: "fajr", label: "صلاة الفجر في وقتها", weight: 12 },
+          { id: "dhuhr", label: "صلاة الظهر", weight: 10 },
+          { id: "asr", label: "صلاة العصر", weight: 10 },
+          { id: "maghrib", label: "صلاة المغرب", weight: 10 },
+          { id: "isha", label: "صلاة العشاء", weight: 10 }
+        ]
       },
-
-      // إعدادات الخصم التراكمي للمحرمات
-      deductionPresets: [
-        { label: 'مخالفة خفيفة (-1%)', amount: 1 },
-        { label: 'مخالفة متوسطة (-3%)', amount: 3 },
-        { label: 'مخالفة كبيرة (-5%)', amount: 5 },
-        { label: 'خصم مضاعف (-10%)', amount: 10 },
-      ],
-
-      // بنود محرمات شائعة قابلة للتسجيل والخصم التراكمي السريع
-      prohibitedItems: [
-        { id: 'ghibah_namimah', label: 'غيبة أو نميمة', defaultAmount: 2 },
-        { id: 'lower_gaze', label: 'إطلاق البصر في محرم', defaultAmount: 2 },
-        { id: 'backbiting_speech', label: 'لغو أو قول غير لائق', defaultAmount: 1 },
-        { id: 'neglect_duty', label: 'تقصير متعمد أو مخالفة عامة', defaultAmount: 3 },
-      ],
-
-      storageKeys: {
-        stateMap: 'mizan_daily_records_v2',
-        activeDate: 'mizan_active_date_v2',
-        globalPrefs: 'mizan_global_prefs_v2',
+      {
+        id: "nawafil",
+        title: "القرآن والسنن والأذكار",
+        items: [
+          { id: "quran", label: "ورد القرآن الكريم اليومي", weight: 12 },
+          { id: "adhkar_am_pm", label: "أذكار الصباح والمساء", weight: 8 },
+          { id: "sunnah", label: "السنن الرواتب والضحى والوتر", weight: 8 }
+        ]
       },
-    };
-
-    const CANONICAL_MIZAN_CONFIG = deepFreeze(RAW_CANONICAL_CONFIG);
-
-    /**
-     * =========================================================================
-     * 2. دالة التحقق الصارمة من سلامة الأوزان والمرجع (Schema & Weight Guard)
-     * =========================================================================
-     */
-    function verifyCanonicalConfig(config) {
-      const report = {
-        valid: true,
-        checks: [],
-        computedTotalWeight: 0,
-        expectedItemsCount: 0,
-      };
-
-      if (!config || !Array.isArray(config.categories)) {
-        report.valid = false;
-        report.checks.push({ pass: false, message: 'قائمة الفئات المرجعية مفقودة.' });
-        return report;
+      {
+        id: "akhlaq",
+        title: "التزكية وحفظ الجوارح",
+        items: [
+          { id: "tongue", label: "حفظ اللسان عن الغيبة واللغو", weight: 8 },
+          { id: "birr", label: "بر الوالدين وصلة الرحم / الإحسان", weight: 6 },
+          { id: "sadaqah", label: "صدقة أو نفع متعدٍّ للغير", weight: 6 }
+        ]
       }
+    ];
 
-      let totalSum = 0;
-      let itemCount = 0;
+    const STORAGE_KEY = "mizan_app_state_v12";
+    let state = loadState();
 
-      for (const cat of config.categories) {
-        if (!Array.isArray(cat.items) || cat.items.length === 0) {
-          report.valid = false;
-          report.checks.push({ pass: false, message: `الفئة "${cat.title}" لا تحتوي على بنود.` });
-          continue;
-        }
-
-        const itemsSum = cat.items.reduce((acc, item) => acc + Number(item.weight || 0), 0);
-        itemCount += cat.items.length;
-        totalSum += itemsSum;
-
-        const categoryMatchesItems = Math.abs(itemsSum - cat.totalWeight) < 1e-6;
-        if (!categoryMatchesItems) {
-          report.valid = false;
-        }
-
-        report.checks.push({
-          pass: categoryMatchesItems,
-          message: `${cat.title}: مجموع البنود ${itemsSum}% (الوزن المرجعي ${cat.totalWeight}%)`,
-        });
-
-        for (const item of cat.items) {
-          const validItem = typeof item.id === 'string' && typeof item.label === 'string' && Number(item.weight) > 0;
-          if (!validItem) {
-            report.valid = false;
-            report.checks.push({
-              pass: false,
-              message: `بند غير صالح في "${cat.title}": ${item.label || item.id || 'مجهول'}`,
-            });
-          }
-        }
-      }
-
-      const totalIsHundred = Math.abs(totalSum - config.totalGrossTarget) < 1e-6;
-      if (!totalIsHundred) {
-        report.valid = false;
-      }
-
-      report.checks.unshift({
-        pass: totalIsHundred && Object.isFrozen(config),
-        message: `المجموع الكلي للأوزان: ${totalSum}% من ${config.totalGrossTarget}% (${itemCount} بنود) — حالة التجميد: ${Object.isFrozen(config) ? 'مُجمَّد بالكامل (Immutable)' : 'غير مُجمَّد'}`,
-      });
-
-      report.computedTotalWeight = totalSum;
-      report.expectedItemsCount = itemCount;
-
-      if (!report.valid) {
-        console.error('فشل التحقق من الإعدادات المرجعية لتطبيق ميزان:', report);
-      }
-
-      return report;
-    }
-
-    const CONFIG_AUDIT = verifyCanonicalConfig(CANONICAL_MIZAN_CONFIG);
-
-    /**
-     * حساب الخصم التراكمي عبر الأيام المسجلة في السجل العام
-     */
-    function calculateAcrossRecordsDeduction(recordsMap) {
-      if (!recordsMap || typeof recordsMap !== 'object') return 0;
-      let total = 0;
-      for (const dateKey of Object.keys(recordsMap)) {
-        const rec = recordsMap[dateKey];
-        if (rec && typeof rec === 'object') {
-          total += Math.max(0, Number(rec.cumulativeDeduction || 0));
-        }
-      }
-      return Number(total.toFixed(2));
-    }
-
-    /**
-     * =========================================================================
-     * 3. إدارة الحالة والتخزين المحلي (State & Persistence)
-     * =========================================================================
-     */
-    function getTodayISO() {
-      const now = new Date();
-      const year = now.getFullYear();
-      const month = String(now.getMonth() + 1).padStart(2, '0');
-      const day = String(now.getDate()).padStart(2, '0');
-      return `${year}-${month}-${day}`;
-    }
-
-    function formatArabicDate(isoDate) {
+    function loadState() {
       try {
-        const [y, m, d] = isoDate.split('-').map(Number);
-        const dt = new Date(y, m - 1, d);
-        return new Intl.DateTimeFormat('ar-SA', {
-          weekday: 'long',
-          year: 'numeric',
-          month: 'long',
-          day: 'numeric',
-        }).format(dt);
-      } catch {
-        return isoDate;
-      }
-    }
-
-    function buildDefaultDayRecord(prefs = {}) {
-      const checkedItems = {};
-      for (const cat of CANONICAL_MIZAN_CONFIG.categories) {
-        for (const item of cat.items) {
-          checkedItems[item.id] = false;
-        }
-      }
+        const raw = localStorage.getItem(STORAGE_KEY);
+        if (raw) return JSON.parse(raw);
+      } catch (e) {}
       return {
-        checkedItems,
-        gender: prefs.gender === 'female' ? 'female' : 'male',
-        hasExcuse: Boolean(prefs.hasExcuse),
-        excuseReason: prefs.excuseReason || 'عذر شرعي',
-        cumulativeDeduction: 0,
-        deductionLog: [],
-        notes: '',
-        updatedAt: new Date().toISOString(),
+        theme: "emerald",
+        profile: { username: "", password: "", gender: "male", lastSync: "" },
+        records: {},
+        notes: {}
       };
     }
 
-    function loadGlobalPrefs() {
+    function saveState() {
+      localStorage.setItem(STORAGE_KEY, JSON.stringify(state));
+    }
+
+    // Apply Theme
+    function applyTheme(themeId) {
+      state.theme = themeId;
+      document.documentElement.setAttribute("data-theme", themeId);
+      const found = THEMES.find(t => t.id === themeId) || THEMES[0];
+      document.getElementById("meta-theme-color").setAttribute("content", found.color);
+      saveState();
+      renderThemes();
+    }
+
+    function renderThemes() {
+      const grid = document.getElementById("theme-grid");
+      grid.innerHTML = THEMES.map(t => `
+        <div class="theme-swatch ${state.theme === t.id ? 'active' : ''}" onclick="applyTheme('${t.id}')">
+          <div class="swatch-dot" style="background:${t.color};"></div>
+          <div>${t.name}</div>
+        </div>
+      `).join("");
+    }
+
+    // Gender & Profile
+    function selectGender(g) {
+      state.profile.gender = g;
+      document.getElementById("gender-male").classList.toggle("selected", g === "male");
+      document.getElementById("gender-female").classList.toggle("selected", g === "female");
+      updateHeaderProfile();
+      saveState();
+    }
+
+    function updateHeaderProfile() {
+      const avatar = state.profile.gender === "female" ? "icons/avatar-woman.png" : "icons/avatar-man.png";
+      document.getElementById("header-avatar").src = avatar;
+      document.getElementById("header-username").textContent = state.profile.username || "حساب محلي";
+      document.getElementById("last-sync-label").textContent = state.profile.lastSync
+        ? "آخر مزامنة: " + state.profile.lastSync
+        : "لم تتم المزامنة بعد";
+    }
+
+    function saveProfile() {
+      const u = document.getElementById("acc-username").value.trim();
+      const p = document.getElementById("acc-password").value.trim();
+      state.profile.username = u;
+      state.profile.password = p;
+      saveState();
+      updateHeaderProfile();
+      showSyncStatus("تم حفظ بيانات الحساب بنجاح.", "ok");
+    }
+
+    // Safe Account Switcher (Strictly non-destructive: never logs out or clears active session unless confirmed with new credentials)
+    function toggleAccountSwitcher() {
+      const panel = document.getElementById("account-switch-panel");
+      if (!panel) return;
+      const isHidden = panel.style.display === "none" || !panel.style.display;
+      if (isHidden) {
+        const activeName = (state && state.profile && state.profile.username)
+          ? state.profile.username
+          : "الحساب المحلي الحالي";
+        document.getElementById("current-session-name").textContent = activeName;
+        document.getElementById("switch-username").value = "";
+        document.getElementById("switch-password").value = "";
+        panel.style.display = "block";
+      } else {
+        // Clicking the toggle button again while open simply closes the panel and keeps current account active
+        cancelAccountSwitch(true);
+      }
+    }
+
+    function cancelAccountSwitch(silent = false) {
+      const uEl = document.getElementById("switch-username");
+      const pEl = document.getElementById("switch-password");
+      const panel = document.getElementById("account-switch-panel");
+      if (uEl) uEl.value = "";
+      if (pEl) pEl.value = "";
+      if (panel) panel.style.display = "none";
+      if (!silent) {
+        showSyncStatus("تم البقاء في حسابك الحالي دون أي خروج أو تغيير.", "info");
+      }
+    }
+
+    async function confirmAccountSwitch() {
+      const uEl = document.getElementById("switch-username");
+      const pEl = document.getElementById("switch-password");
+      const newUser = uEl ? uEl.value.trim() : "";
+      const newPass = pEl ? pEl.value.trim() : "";
+
+      // Guard: if no new account details are entered, keep current session active and do not log out
+      if (!newUser || !newPass) {
+        showSyncStatus("لم تُضَف بيانات حساب آخر؛ بقيتَ داخل حسابك الحالي دون خروج.", "info");
+        return;
+      }
+
+      // Guard: if the entered username matches the current active account without changing anything
+      if (state.profile && state.profile.username && newUser === state.profile.username) {
+        cancelAccountSwitch(true);
+        showSyncStatus("أنت بالفعل على هذا الحساب؛ لم يتم إجراء أي خروج أو تغيير.", "info");
+        return;
+      }
+
+      // Snapshot current session before attempting switch
+      const prevProfile = Object.assign({}, state.profile);
+      const prevRecords = Object.assign({}, state.records);
+      const prevNotes = Object.assign({}, state.notes);
+
+      const fetched = await fetchCloudAccount(newUser, newPass);
+      if (fetched && fetched.ok) {
+        state.profile.username = newUser;
+        state.profile.password = newPass;
+        if (fetched.payload) {
+          state.records = fetched.payload.records || {};
+          state.notes = fetched.payload.notes || {};
+          if (fetched.payload.gender) state.profile.gender = fetched.payload.gender;
+        }
+        state.profile.lastSync = new Date().toLocaleTimeString("ar-SA", { hour: "2-digit", minute: "2-digit" });
+        saveState();
+        hydrateProfileInputs();
+        renderDaily();
+        renderStats();
+        document.getElementById("account-switch-panel").style.display = "none";
+        showSyncStatus("تم التبديل إلى الحساب الآخر واسترداد بياناته بنجاح.", "ok");
+      } else if (fetched && fetched.notConfigured) {
+        state.profile.username = newUser;
+        state.profile.password = newPass;
+        saveState();
+        hydrateProfileInputs();
+        document.getElementById("account-switch-panel").style.display = "none";
+        showSyncStatus("تم التبديل محلياً إلى الحساب المحدد مع الإبقاء على بياناتك المحلية.", "info");
+      } else {
+        // Restore previous snapshot strictly if verification fails
+        state.profile = prevProfile;
+        state.records = prevRecords;
+        state.notes = prevNotes;
+        saveState();
+        showSyncStatus(fetched?.error || "تعذر التحقق من الحساب الآخر؛ بقيتَ في حسابك الحالي دون خروج.", "err");
+      }
+    }
+
+    // Supabase REST Sync
+    function getSupabaseHeaders() {
+      return {
+        "Content-Type": "application/json",
+        "apikey": DEFAULT_CLOUD_CONFIG.key,
+        "Authorization": "Bearer " + DEFAULT_CLOUD_CONFIG.key,
+        "Prefer": "resolution=merge-duplicates,return=representation"
+      };
+    }
+
+    async function fetchCloudAccount(username, password) {
+      if (DEFAULT_CLOUD_CONFIG.url.includes("YOUR_PROJECT_ID")) {
+        return { ok: false, notConfigured: true };
+      }
       try {
-        const raw = localStorage.getItem(CANONICAL_MIZAN_CONFIG.storageKeys.globalPrefs);
-        if (!raw) return { gender: 'male', hasExcuse: false, excuseReason: 'عذر شرعي' };
-        const parsed = JSON.parse(raw);
-        return {
-          gender: parsed.gender === 'female' ? 'female' : 'male',
-          hasExcuse: Boolean(parsed.hasExcuse),
-          excuseReason: typeof parsed.excuseReason === 'string' && parsed.excuseReason.trim()
-            ? parsed.excuseReason.trim()
-            : 'عذر شرعي',
+        const endpoint = `${DEFAULT_CLOUD_CONFIG.url}/rest/v1/${DEFAULT_CLOUD_CONFIG.table}?username=eq.${encodeURIComponent(username)}&select=*`;
+        const res = await fetch(endpoint, { headers: getSupabaseHeaders() });
+        if (!res.ok) {
+          return { ok: false, error: `خطأ اتصال (${res.status}): تأكد من مفتاح API وصلاحيات الجدول.` };
+        }
+        const rows = await res.json();
+        if (!rows || rows.length === 0) {
+          return { ok: false, error: "لم يتم العثور على هذا الحساب في السحابة." };
+        }
+        const row = rows[0];
+        if (row.password && row.password !== password) {
+          return { ok: false, error: "كلمة المرور غير صحيحة لهذا الحساب." };
+        }
+        return { ok: true, payload: row.data || {} };
+      } catch (err) {
+        return { ok: false, error: "تعذر الوصول إلى الخادم، تحقق من اتصال الإنترنت." };
+      }
+    }
+
+    async function syncNow() {
+      const u = state.profile.username;
+      const p = state.profile.password;
+      if (!u || !p) {
+        showSyncStatus("أدخل اسم المستخدم وكلمة المرور أولاً ثم اضغط حفظ.", "err");
+        return;
+      }
+      if (DEFAULT_CLOUD_CONFIG.url.includes("YOUR_PROJECT_ID")) {
+        showSyncStatus("أضف رابط مشروع Supabase في DEFAULT_CLOUD_CONFIG لتفعيل الرفع السحابي.", "info");
+        return;
+      }
+      showSyncStatus("جارٍ المزامنة...", "info");
+      try {
+        const endpoint = `${DEFAULT_CLOUD_CONFIG.url}/rest/v1/${DEFAULT_CLOUD_CONFIG.table}`;
+        const body = {
+          username: u,
+          password: p,
+          data: {
+            gender: state.profile.gender,
+            records: state.records,
+            notes: state.notes
+          },
+          updated_at: new Date().toISOString()
         };
-      } catch {
-        return { gender: 'male', hasExcuse: false, excuseReason: 'عذر شرعي' };
-      }
-    }
-
-    function saveGlobalPrefs(prefs) {
-      try {
-        localStorage.setItem(CANONICAL_MIZAN_CONFIG.storageKeys.globalPrefs, JSON.stringify(prefs));
-      } catch (e) {
-        console.warn('تعذر حفظ التفضيلات العامة:', e);
-      }
-    }
-
-    function loadAllRecords() {
-      try {
-        const raw = localStorage.getItem(CANONICAL_MIZAN_CONFIG.storageKeys.stateMap);
-        if (!raw) return {};
-        const parsed = JSON.parse(raw);
-        return parsed && typeof parsed === 'object' ? parsed : {};
-      } catch {
-        return {};
-      }
-    }
-
-    function saveAllRecords(records) {
-      try {
-        localStorage.setItem(CANONICAL_MIZAN_CONFIG.storageKeys.stateMap, JSON.stringify(records));
-      } catch (e) {
-        showToast('تنبيه: تعذر حفظ البيانات في التخزين المحلي.', 'error');
-      }
-    }
-
-    function loadActiveDate() {
-      try {
-        const saved = localStorage.getItem(CANONICAL_MIZAN_CONFIG.storageKeys.activeDate);
-        return saved && /^\d{4}-\d{2}-\d{2}$/.test(saved) ? saved : getTodayISO();
-      } catch {
-        return getTodayISO();
-      }
-    }
-
-    function saveActiveDate(dateStr) {
-      try {
-        localStorage.setItem(CANONICAL_MIZAN_CONFIG.storageKeys.activeDate, dateStr);
-      } catch {}
-    }
-
-    let appState = {
-      activeDate: loadActiveDate(),
-      globalPrefs: loadGlobalPrefs(),
-      records: loadAllRecords(),
-    };
-
-    function getCurrentDayRecord() {
-      if (!appState.records[appState.activeDate]) {
-        appState.records[appState.activeDate] = buildDefaultDayRecord(appState.globalPrefs);
-      }
-      const rec = appState.records[appState.activeDate];
-      const base = buildDefaultDayRecord({
-        gender: rec.gender,
-        hasExcuse: rec.hasExcuse,
-        excuseReason: rec.excuseReason,
-      });
-      return {
-        ...base,
-        ...rec,
-        checkedItems: {
-          ...base.checkedItems,
-          ...(rec.checkedItems || {}),
-        },
-        deductionLog: Array.isArray(rec.deductionLog) ? rec.deductionLog : [],
-        cumulativeDeduction: Math.max(0, Number(rec.cumulativeDeduction || 0)),
-      };
-    }
-
-    function commitDayRecord(nextRecord) {
-      const sanitized = {
-        ...nextRecord,
-        cumulativeDeduction: Math.max(0, Number(nextRecord.cumulativeDeduction || 0)),
-        updatedAt: new Date().toISOString(),
-      };
-      appState.records[appState.activeDate] = sanitized;
-      appState.globalPrefs = {
-        gender: sanitized.gender,
-        hasExcuse: sanitized.hasExcuse,
-        excuseReason: sanitized.excuseReason || 'عذر شرعي',
-      };
-      saveAllRecords(appState.records);
-      saveGlobalPrefs(appState.globalPrefs);
-      renderApp();
-    }
-
-    /**
-     * =========================================================================
-     * 4. محرك حساب النقاط والخصم التراكمي والعذر الشرعي (Scoring Engine)
-     * =========================================================================
-     */
-    function calculateDayScore(record) {
-      let completedPoints = 0;
-      let excusedPoints = 0;
-      const categoryBreakdown = [];
-
-      const exemptSet = new Set(CANONICAL_MIZAN_CONFIG.customizationOptions.excuseMode.exemptCategoryIds);
-      const excuseActive = Boolean(record.hasExcuse);
-
-      for (const cat of CANONICAL_MIZAN_CONFIG.categories) {
-        let catCompleted = 0;
-        let catExcused = 0;
-        const itemStatuses = [];
-
-        for (const item of cat.items) {
-          const isChecked = Boolean(record.checkedItems[item.id]);
-          const isItemExempt = excuseActive && Boolean(item.exemptibleByExcuse || exemptSet.has(cat.id));
-
-          let status = 'pending';
-          let earned = 0;
-          let excused = 0;
-
-          if (isChecked) {
-            earned = item.weight;
-            status = 'completed';
-          } else if (isItemExempt) {
-            excused = item.weight;
-            status = 'excused';
-          }
-
-          catCompleted += earned;
-          catExcused += excused;
-
-          itemStatuses.push({
-            ...item,
-            isChecked,
-            isItemExempt,
-            status,
-            earned,
-            excused,
-          });
-        }
-
-        completedPoints += catCompleted;
-        excusedPoints += catExcused;
-
-        categoryBreakdown.push({
-          id: cat.id,
-          title: cat.title,
-          subtitle: cat.subtitle,
-          totalWeight: cat.totalWeight,
-          exemptibleByExcuse: cat.exemptibleByExcuse,
-          completedPoints: catCompleted,
-          excusedPoints: catExcused,
-          effectivePoints: Math.min(cat.totalWeight, catCompleted + catExcused),
-          items: itemStatuses,
+        const res = await fetch(endpoint, {
+          method: "POST",
+          headers: getSupabaseHeaders(),
+          body: JSON.stringify(body)
         });
-      }
-
-      const grossScore = Math.min(
-        CANONICAL_MIZAN_CONFIG.totalGrossTarget,
-        Number((completedPoints + excusedPoints).toFixed(2))
-      );
-
-      const cumulativeDeduction = Math.max(0, Number(record.cumulativeDeduction || 0));
-      const netScore = Math.max(0, Number((grossScore - cumulativeDeduction).toFixed(2)));
-      const unappliedDeduction = Math.max(0, Number((cumulativeDeduction - grossScore).toFixed(2)));
-
-      return {
-        completedPoints: Number(completedPoints.toFixed(2)),
-        excusedPoints: Number(excusedPoints.toFixed(2)),
-        grossScore,
-        cumulativeDeduction,
-        netScore,
-        unappliedDeduction,
-        excuseActive,
-        categoryBreakdown,
-      };
-    }
-
-    /**
-     * =========================================================================
-     * 5. الإشعارات والتفاعلات (Toast & Actions)
-     * =========================================================================
-     */
-    function showToast(message, type = 'info') {
-      const container = document.getElementById('toast-container');
-      if (!container) return;
-
-      const palette = {
-        success: 'bg-mizan-primary text-white border-emerald-800',
-        error: 'bg-mizan-danger text-white border-red-900',
-        warning: 'bg-amber-800 text-white border-amber-950',
-        info: 'bg-mizan-ink text-white border-slate-800',
-      };
-
-      const toast = document.createElement('div');
-      toast.className = `pointer-events-auto rounded-xl border px-4 py-3 text-sm font-medium shadow-lg transition-all duration-300 flex items-center justify-between gap-3 ${palette[type] || palette.info}`;
-      toast.innerHTML = `
-        <span>${escapeHtml(message)}</span>
-        <button type="button" aria-label="إغلاق" class="text-white/80 hover:text-white text-xs px-1.5 py-0.5 rounded">✕</button>
-      `;
-
-      const closeBtn = toast.querySelector('button');
-      const removeToast = () => {
-        toast.classList.add('opacity-0', 'translate-y-2');
-        setTimeout(() => toast.remove(), 220);
-      };
-      closeBtn.addEventListener('click', removeToast);
-      container.appendChild(toast);
-      setTimeout(removeToast, 3400);
-    }
-
-    function escapeHtml(str) {
-      return String(str)
-        .replace(/&/g, '&amp;')
-        .replace(/</g, '&lt;')
-        .replace(/>/g, '&gt;')
-        .replace(/"/g, '&quot;')
-        .replace(/'/g, '&#039;');
-    }
-
-    function formatPct(num) {
-      const n = Number(num || 0);
-      return Number.isInteger(n) ? `${n}%` : `${n.toFixed(1)}%`;
-    }
-
-    window.MizanActions = {
-      changeDate(newDate) {
-        if (!newDate || !/^\d{4}-\d{2}-\d{2}$/.test(newDate)) return;
-        appState.activeDate = newDate;
-        saveActiveDate(newDate);
-        renderApp();
-      },
-
-      goToToday() {
-        const today = getTodayISO();
-        appState.activeDate = today;
-        saveActiveDate(today);
-        renderApp();
-        showToast('تم الانتقال إلى تاريخ اليوم.', 'info');
-      },
-
-      toggleItem(itemId) {
-        const rec = getCurrentDayRecord();
-        rec.checkedItems[itemId] = !Boolean(rec.checkedItems[itemId]);
-        commitDayRecord(rec);
-      },
-
-      toggleCategoryAll(categoryId) {
-        const cat = CANONICAL_MIZAN_CONFIG.categories.find((c) => c.id === categoryId);
-        if (!cat) return;
-        const rec = getCurrentDayRecord();
-        const allChecked = cat.items.every((it) => Boolean(rec.checkedItems[it.id]));
-        for (const it of cat.items) {
-          rec.checkedItems[it.id] = !allChecked;
-        }
-        commitDayRecord(rec);
-        showToast(
-          !allChecked ? `تم تحديد جميع بنود «${cat.title}».` : `تم إلغاء تحديد بنود «${cat.title}».`,
-          'info'
-        );
-      },
-
-      setGender(genderValue) {
-        if (genderValue !== 'male' && genderValue !== 'female') return;
-        const rec = getCurrentDayRecord();
-        rec.gender = genderValue;
-        if (genderValue === 'male' && rec.hasExcuse) {
-          rec.hasExcuse = false;
-        }
-        commitDayRecord(rec);
-        showToast(`تم تحديث الجنس إلى: ${genderValue === 'female' ? 'أنثى' : 'ذكر'}.`, 'info');
-      },
-
-      setExcuseState(hasExcuse) {
-        const rec = getCurrentDayRecord();
-        rec.hasExcuse = Boolean(hasExcuse);
-        if (rec.hasExcuse && rec.gender !== 'female') {
-          rec.gender = 'female';
-        }
-        commitDayRecord(rec);
-        showToast(
-          rec.hasExcuse
-            ? 'تم تفعيل وضع «عذر شرعي» وحساب البنود المعفاة بشفافية.'
-            : 'تم إلغاء وضع «عذر شرعي».',
-          'info'
-        );
-      },
-
-      setExcuseReason(reason) {
-        const rec = getCurrentDayRecord();
-        rec.excuseReason = reason || 'عذر شرعي';
-        commitDayRecord(rec);
-      },
-
-      addDeduction(amount, customLabel = '') {
-        const val = Number(amount);
-        if (!Number.isFinite(val) || val <= 0) {
-          showToast('يرجى إدخال نسبة خصم موجبة أكبر من صفر.', 'error');
+        if (!res.ok) {
+          showSyncStatus(`فشلت المزامنة (${res.status}): تحقق من مفتاح API وصلاحيات RLS.`, "err");
           return;
         }
-        const rec = getCurrentDayRecord();
-        rec.cumulativeDeduction = Number((rec.cumulativeDeduction + val).toFixed(2));
-        rec.deductionLog.unshift({
-          id: `${Date.now()}_${Math.random().toString(36).slice(2, 7)}`,
-          amount: Number(val.toFixed(2)),
-          note: customLabel.trim() || 'خصم تراكمي لمخالفة / محرم',
-          time: new Date().toLocaleTimeString('ar-SA', { hour: '2-digit', minute: '2-digit' }),
-        });
-        commitDayRecord(rec);
-        showToast(`تمت إضافة خصم تراكمي قدره ${formatPct(val)}.`, 'warning');
-      },
-
-      logProhibitedItem(itemId) {
-        const item = CANONICAL_MIZAN_CONFIG.prohibitedItems.find((p) => p.id === itemId);
-        if (!item) return;
-        this.addDeduction(item.defaultAmount, `محرم مسجل: ${item.label}`);
-      },
-
-      addCustomDeductionFromForm(event) {
-        event.preventDefault();
-        const amountInput = document.getElementById('custom-deduction-amount');
-        const noteInput = document.getElementById('custom-deduction-note');
-        const amount = amountInput ? parseFloat(amountInput.value) : NaN;
-        const note = noteInput ? noteInput.value : '';
-        this.addDeduction(amount, note);
-      },
-
-      removeDeductionEntry(entryId) {
-        const rec = getCurrentDayRecord();
-        const target = rec.deductionLog.find((e) => e.id === entryId);
-        if (!target) return;
-        rec.deductionLog = rec.deductionLog.filter((e) => e.id !== entryId);
-        rec.cumulativeDeduction = Math.max(
-          0,
-          Number((rec.cumulativeDeduction - Number(target.amount || 0)).toFixed(2))
-        );
-        commitDayRecord(rec);
-        showToast('تم حذف بند الخصم وتحديث المجموع التراكمي.', 'info');
-      },
-
-      clearAllDeductions() {
-        const rec = getCurrentDayRecord();
-        rec.cumulativeDeduction = 0;
-        rec.deductionLog = [];
-        commitDayRecord(rec);
-        showToast('تم تصفير الخصم التراكمي لليوم المحدد.', 'success');
-      },
-
-      updateNotes(value) {
-        const rec = getCurrentDayRecord();
-        rec.notes = value;
-        const sanitized = {
-          ...rec,
-          updatedAt: new Date().toISOString(),
-        };
-        appState.records[appState.activeDate] = sanitized;
-        saveAllRecords(appState.records);
-      },
-
-      resetDayRecord() {
-        const fresh = buildDefaultDayRecord({
-          gender: appState.globalPrefs.gender,
-          hasExcuse: false,
-          excuseReason: 'عذر شرعي',
-        });
-        commitDayRecord(fresh);
-        showToast('تمت إعادة ضبط سجل اليوم مع الإبقاء على الأوزان المرجعية الثابتة.', 'success');
-      },
-
-      verifyAndRestoreCanonicalConfig() {
-        const audit = verifyCanonicalConfig(CANONICAL_MIZAN_CONFIG);
-        const cleanPrefs = {
-          gender: appState.globalPrefs.gender === 'female' ? 'female' : 'male',
-          hasExcuse: Boolean(appState.globalPrefs.hasExcuse),
-          excuseReason: 'عذر شرعي',
-        };
-        saveGlobalPrefs(cleanPrefs);
-        appState.globalPrefs = cleanPrefs;
-        renderApp();
-        if (audit.valid) {
-          showToast('تم التحقق واستعادة الإعدادات المرجعية الثابتة (100% — 6 فئات) بنجاح.', 'success');
-        } else {
-          showToast('تحذير: ظهر خلل في فحص الإعدادات المرجعية.', 'error');
-        }
-      },
-
-      exportBackupJson() {
-        try {
-          const payload = {
-            app: CANONICAL_MIZAN_CONFIG.appName,
-            configVersion: CANONICAL_MIZAN_CONFIG.version,
-            exportedAt: new Date().toISOString(),
-            globalPrefs: appState.globalPrefs,
-            activeDate: appState.activeDate,
-            records: appState.records,
-          };
-          const jsonStr = JSON.stringify(payload, null, 2);
-          const blob = new Blob([jsonStr], { type: 'application/json;charset=utf-8' });
-          const url = URL.createObjectURL(blob);
-          const link = document.createElement('a');
-          link.href = url;
-          link.download = `mizan-backup-${getTodayISO()}.json`;
-          document.body.appendChild(link);
-          link.click();
-          document.body.removeChild(link);
-          URL.revokeObjectURL(url);
-          showToast('تم تصدير النسخة الاحتياطية JSON بنجاح.', 'success');
-        } catch (err) {
-          console.error('خطأ أثناء تصدير النسخة الاحتياطية:', err);
-          showToast('تعذر تصدير النسخة الاحتياطية JSON.', 'error');
-        }
-      },
-
-      triggerImportBackupJson() {
-        const input = document.getElementById('import-backup-file');
-        if (input) {
-          input.value = '';
-          input.click();
-        }
-      },
-
-      handleImportBackupJson(event) {
-        const file = event && event.target && event.target.files ? event.target.files[0] : null;
-        if (!file) return;
-
-        const reader = new FileReader();
-        reader.onload = () => {
-          try {
-            const parsed = JSON.parse(String(reader.result || '{}'));
-            if (!parsed || typeof parsed !== 'object' || !parsed.records || typeof parsed.records !== 'object') {
-              showToast('ملف النسخة الاحتياطية غير صالح أو يفتقر للسجلات.', 'error');
-              return;
-            }
-
-            const importedRecords = {};
-            for (const [dateKey, rec] of Object.entries(parsed.records)) {
-              if (!/^\d{4}-\d{2}-\d{2}$/.test(dateKey) || !rec || typeof rec !== 'object') continue;
-              const base = buildDefaultDayRecord(parsed.globalPrefs || appState.globalPrefs);
-              importedRecords[dateKey] = {
-                ...base,
-                ...rec,
-                checkedItems: {
-                  ...base.checkedItems,
-                  ...(rec.checkedItems && typeof rec.checkedItems === 'object' ? rec.checkedItems : {}),
-                },
-                deductionLog: Array.isArray(rec.deductionLog) ? rec.deductionLog : [],
-                cumulativeDeduction: Math.max(0, Number(rec.cumulativeDeduction || 0)),
-              };
-            }
-
-            const nextPrefs = {
-              gender: parsed.globalPrefs && parsed.globalPrefs.gender === 'female' ? 'female' : 'male',
-              hasExcuse: Boolean(parsed.globalPrefs && parsed.globalPrefs.hasExcuse),
-              excuseReason:
-                parsed.globalPrefs && typeof parsed.globalPrefs.excuseReason === 'string' && parsed.globalPrefs.excuseReason.trim()
-                  ? parsed.globalPrefs.excuseReason.trim()
-                  : 'عذر شرعي',
-            };
-
-            appState.records = importedRecords;
-            appState.globalPrefs = nextPrefs;
-            if (parsed.activeDate && /^\d{4}-\d{2}-\d{2}$/.test(parsed.activeDate)) {
-              appState.activeDate = parsed.activeDate;
-              saveActiveDate(appState.activeDate);
-            }
-
-            saveAllRecords(appState.records);
-            saveGlobalPrefs(appState.globalPrefs);
-            renderApp();
-            showToast('تم استيراد النسخة الاحتياطية وتطبيق الأوزان المرجعية الثابتة.', 'success');
-          } catch (err) {
-            console.error('خطأ أثناء قراءة ملف الاستيراد:', err);
-            showToast('تعذر قراءة ملف JSON؛ تأكد من سلامة تنسيق الملف.', 'error');
-          }
-        };
-        reader.onerror = () => {
-          showToast('حدث خطأ أثناء فتح الملف المختار.', 'error');
-        };
-        reader.readAsText(file, 'utf-8');
-      },
-    };
-
-    /**
-     * =========================================================================
-     * 6. بناء واجهة المستخدم (RTL Arabic UI Renderer)
-     * =========================================================================
-     */
-    function renderApp() {
-      const root = document.getElementById('app');
-      if (!root) return;
-
-      const record = getCurrentDayRecord();
-      const score = calculateDayScore(record);
-      const allDaysDeduction = calculateAcrossRecordsDeduction(appState.records);
-      const recordedDaysCount = Object.keys(appState.records || {}).length;
-      const isToday = appState.activeDate === getTodayISO();
-
-      const radius = 54;
-      const circumference = 2 * Math.PI * radius;
-      const strokeDashoffset = circumference - (Math.min(100, Math.max(0, score.netScore)) / 100) * circumference;
-
-      const ringColor =
-        score.netScore >= 80
-          ? '#14532d'
-          : score.netScore >= 50
-          ? '#9a6b1f'
-          : '#991b1b';
-
-      root.innerHTML = `
-        <!-- Header & Canonical Lock Banner -->
-        <header class="bg-mizan-surface border border-mizan-border rounded-2xl p-5 sm:p-6 shadow-xs mb-6">
-          <div class="flex flex-col lg:flex-row lg:items-center lg:justify-between gap-4">
-            <div class="space-y-2">
-              <div class="flex flex-wrap items-center gap-2.5">
-                <div class="inline-flex items-center justify-center w-10 h-10 rounded-xl bg-mizan-primary text-white font-bold text-lg shadow-xs">
-                  م
-                </div>
-                <div>
-                  <div class="flex flex-wrap items-center gap-2">
-                    <h1 class="text-2xl sm:text-3xl font-bold text-mizan-ink tracking-tight">ميزان</h1>
-                    <span class="inline-flex items-center gap-1.5 px-3 py-1 rounded-full text-xs font-semibold bg-mizan-primarySoft text-mizan-primary border border-emerald-200">
-                      <svg class="w-3.5 h-3.5" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24">
-                        <path stroke-linecap="round" stroke-linejoin="round" d="M12 15v2m-6 4h12a2 2 0 002-2v-6a2 2 0 00-2-2H6a2 2 0 00-2 2v6a2 2 0 002 2zm10-10V7a4 4 0 00-8 0v4h8z"/>
-                      </svg>
-                      إعدادات الأوزان المرجعية مُثبّتة
-                    </span>
-                    <span class="inline-flex items-center px-2.5 py-1 rounded-full text-xs font-medium bg-mizan-subtle text-mizan-muted">
-                      المجموع: 100%
-                    </span>
-                  </div>
-                  <p class="text-sm text-mizan-muted mt-1">
-                    منظومة المحاسبة اليومية بأوزان مرجعية محمّية ضد التعديل العشوائي، مع دعم العذر الشرعي والخصم التراكمي للمحرمات.
-                  </p>
-                </div>
-              </div>
-            </div>
-
-            <!-- Date Picker & Quick Actions -->
-            <div class="flex flex-wrap items-center gap-2.5 sm:gap-3">
-              <div class="flex items-center gap-2 bg-mizan-bg border border-mizan-border rounded-xl px-3 py-2">
-                <label for="active-date-input" class="text-xs font-semibold text-mizan-muted whitespace-nowrap">التاريخ:</label>
-                <input
-                  id="active-date-input"
-                  type="date"
-                  value="${escapeHtml(appState.activeDate)}"
-                  onchange="MizanActions.changeDate(this.value)"
-                  class="bg-transparent text-sm font-semibold text-mizan-ink focus:outline-none tabular-nums"
-                />
-              </div>
-
-              ${
-                !isToday
-                  ? `<button
-                      type="button"
-                      onclick="MizanActions.goToToday()"
-                      class="px-3.5 py-2 rounded-xl text-xs sm:text-sm font-semibold bg-mizan-subtle hover:bg-stone-200/80 text-mizan-ink transition cursor-pointer"
-                    >
-                      اليوم
-                    </button>`
-                  : `<span class="px-3 py-2 rounded-xl text-xs font-semibold bg-emerald-50 text-mizan-primary border border-emerald-200">
-                      سجل اليوم
-                    </span>`
-              }
-
-              <button
-                type="button"
-                onclick="MizanActions.resetDayRecord()"
-                class="px-3.5 py-2 rounded-xl text-xs sm:text-sm font-semibold bg-white hover:bg-mizan-subtle text-mizan-ink border border-mizan-border transition cursor-pointer"
-              >
-                إعادة ضبط اليوم
-              </button>
-
-              <button
-                type="button"
-                onclick="MizanActions.verifyAndRestoreCanonicalConfig()"
-                class="px-3.5 py-2 rounded-xl text-xs sm:text-sm font-semibold bg-mizan-primary hover:bg-emerald-900 text-white shadow-xs transition cursor-pointer"
-              >
-                استعادة الإعدادات المرجعية
-              </button>
-
-              <button
-                type="button"
-                onclick="MizanActions.exportBackupJson()"
-                class="px-3.5 py-2 rounded-xl text-xs sm:text-sm font-semibold bg-white hover:bg-mizan-subtle text-mizan-ink border border-mizan-border transition cursor-pointer"
-              >
-                تصدير JSON
-              </button>
-
-              <button
-                type="button"
-                onclick="MizanActions.triggerImportBackupJson()"
-                class="px-3.5 py-2 rounded-xl text-xs sm:text-sm font-semibold bg-white hover:bg-mizan-subtle text-mizan-ink border border-mizan-border transition cursor-pointer"
-              >
-                استيراد JSON
-              </button>
-              <input
-                id="import-backup-file"
-                type="file"
-                accept="application/json,.json"
-                onchange="MizanActions.handleImportBackupJson(event)"
-                class="hidden"
-              />
-            </div>
-          </div>
-
-          <!-- Active Date Sub-bar & Excuse Banner -->
-          <div class="mt-4 pt-4 border-t border-mizan-border flex flex-col sm:flex-row sm:items-center sm:justify-between gap-2 text-xs sm:text-sm">
-            <div class="font-medium text-mizan-ink">
-              ${escapeHtml(formatArabicDate(appState.activeDate))}
-              <span class="text-mizan-muted mr-2">
-                — الجنس: <strong class="text-mizan-ink">${record.gender === 'female' ? 'أنثى' : 'ذكر'}</strong>
-              </span>
-            </div>
-            ${
-              score.excuseActive
-                ? `<div class="inline-flex items-center gap-1.5 px-3 py-1 rounded-lg bg-mizan-accentSoft text-amber-900 font-semibold border border-amber-200">
-                    <span>وضع «عذر شرعي» مفعّل (${escapeHtml(record.excuseReason || 'عذر شرعي')})</span>
-                    <span>— رصيد معفى: ${formatPct(score.excusedPoints)}</span>
-                  </div>`
-                : `<div class="text-mizan-muted">
-                    الحساب المباشر النشط: <span class="font-semibold text-mizan-ink">100%</span> قبل الخصم التراكمي
-                  </div>`
-            }
-          </div>
-        </header>
-
-        <!-- Main Grid Layout -->
-        <div class="grid grid-cols-1 lg:grid-cols-12 gap-6 items-start">
-          <!-- Right / Primary Column: Score Summary + Customization + Deductions (5 cols on lg) -->
-          <aside class="lg:col-span-5 space-y-6">
-            <!-- Live Score Card -->
-            <section class="bg-mizan-surface border border-mizan-border rounded-2xl p-5 sm:p-6 shadow-xs">
-              <div class="flex items-center justify-between gap-4">
-                <div>
-                  <span class="text-xs font-semibold uppercase tracking-wider text-mizan-muted">النتيجة الصافية النهائية</span>
-                  <div class="flex items-baseline gap-2 mt-1">
-                    <span class="text-4xl sm:text-5xl font-bold tabular-nums" style="color: ${ringColor}">
-                      ${formatPct(score.netScore)}
-                    </span>
-                    <span class="text-xs text-mizan-muted">من 100%</span>
-                  </div>
-                  <p class="text-xs text-mizan-muted mt-2">
-                    ${
-                      score.netScore >= 85
-                        ? 'ثبات مبارك ومحاسبة دقيقة للنفس.'
-                        : score.netScore >= 60
-                        ? 'تقدم جيد؛ راجع البنود المتبقية والخصومات التراكمية.'
-                        : 'فرصة لتدارك ما فات وتصحيح المسار اليومي.'
-                    }
-                  </p>
-                </div>
-
-                <!-- Circular Progress Ring -->
-                <div class="relative w-28 h-28 shrink-0 flex items-center justify-center">
-                  <svg class="w-28 h-28 -rotate-90" viewBox="0 0 128 128">
-                    <circle
-                      cx="64"
-                      cy="64"
-                      r="${radius}"
-                      fill="none"
-                      stroke="#efece4"
-                      stroke-width="10"
-                    />
-                    <circle
-                      class="score-ring-circle"
-                      cx="64"
-                      cy="64"
-                      r="${radius}"
-                      fill="none"
-                      stroke="${ringColor}"
-                      stroke-width="10"
-                      stroke-linecap="round"
-                      stroke-dasharray="${circumference.toFixed(2)}"
-                      stroke-dashoffset="${strokeDashoffset.toFixed(2)}"
-                    />
-                  </svg>
-                  <div class="absolute inset-0 flex flex-col items-center justify-center text-center">
-                    <span class="text-sm font-bold tabular-nums text-mizan-ink">${formatPct(score.netScore)}</span>
-                    <span class="text-[10px] text-mizan-muted">صافي</span>
-                  </div>
-                </div>
-              </div>
-
-              <!-- Transparent Calculation Breakdown -->
-              <div class="mt-5 pt-4 border-t border-mizan-border grid grid-cols-2 sm:grid-cols-4 lg:grid-cols-2 gap-3">
-                <div class="bg-mizan-bg rounded-xl p-3 border border-mizan-border/70">
-                  <div class="text-[11px] text-mizan-muted">المنجز الفعلي</div>
-                  <div class="text-base font-bold text-mizan-primary tabular-nums mt-0.5">${formatPct(score.completedPoints)}</div>
-                </div>
-                <div class="bg-mizan-bg rounded-xl p-3 border border-mizan-border/70">
-                  <div class="text-[11px] text-mizan-muted">رصيد العذر الشرعي</div>
-                  <div class="text-base font-bold text-mizan-accent tabular-nums mt-0.5">${formatPct(score.excusedPoints)}</div>
-                </div>
-                <div class="bg-mizan-bg rounded-xl p-3 border border-mizan-border/70">
-                  <div class="text-[11px] text-mizan-muted">الإجمالي قبل الخصم</div>
-                  <div class="text-base font-bold text-mizan-ink tabular-nums mt-0.5">${formatPct(score.grossScore)}</div>
-                </div>
-                <div class="bg-mizan-bg rounded-xl p-3 border border-mizan-border/70">
-                  <div class="text-[11px] text-mizan-muted">الخصم التراكمي</div>
-                  <div class="text-base font-bold text-mizan-danger tabular-nums mt-0.5">-${formatPct(score.cumulativeDeduction)}</div>
-                </div>
-              </div>
-
-              ${
-                score.unappliedDeduction > 0
-                  ? `<div class="mt-3 rounded-xl bg-red-50 border border-red-200 px-3.5 py-2.5 text-xs text-mizan-danger font-medium">
-                      ملاحظة: الخصم التراكمي (${formatPct(score.cumulativeDeduction)}) يتجاوز الإجمالي الحالي (${formatPct(score.grossScore)}) بمقدار ${formatPct(score.unappliedDeduction)}، وتمت موازنة النتيجة الصافية عند 0%.
-                    </div>`
-                  : ''
-              }
-            </section>
-
-            <!-- Gender & Legitimate Excuse Customization Card -->
-            <section class="bg-mizan-surface border border-mizan-border rounded-2xl p-5 sm:p-6 shadow-xs">
-              <div class="flex items-center justify-between gap-2 mb-4">
-                <div>
-                  <h2 class="text-lg font-bold text-mizan-ink">تخصيص الجنس والعذر الشرعي</h2>
-                  <p class="text-xs text-mizan-muted mt-0.5">تحكم واضح وشفاف دون حذف أي فئة أو تغيير أوزانها المرجعية.</p>
-                </div>
-                <span class="px-2.5 py-1 rounded-lg text-[11px] font-semibold bg-mizan-subtle text-mizan-ink">
-                  شفافية كاملة
-                </span>
-              </div>
-
-              <!-- Gender Selector -->
-              <div class="mb-4">
-                <label class="block text-xs font-semibold text-mizan-muted mb-2">الجنس</label>
-                <div class="grid grid-cols-2 gap-2.5">
-                  <button
-                    type="button"
-                    onclick="MizanActions.setGender('male')"
-                    class="py-2.5 px-3 rounded-xl text-sm font-semibold border transition cursor-pointer flex items-center justify-center gap-2 ${
-                      record.gender === 'male'
-                        ? 'bg-mizan-primary text-white border-mizan-primary shadow-xs'
-                        : 'bg-mizan-bg text-mizan-ink border-mizan-border hover:bg-mizan-subtle'
-                    }"
-                  >
-                    <span>ذكر</span>
-                  </button>
-                  <button
-                    type="button"
-                    onclick="MizanActions.setGender('female')"
-                    class="py-2.5 px-3 rounded-xl text-sm font-semibold border transition cursor-pointer flex items-center justify-center gap-2 ${
-                      record.gender === 'female'
-                        ? 'bg-mizan-primary text-white border-mizan-primary shadow-xs'
-                        : 'bg-mizan-bg text-mizan-ink border-mizan-border hover:bg-mizan-subtle'
-                    }"
-                  >
-                    <span>أنثى</span>
-                  </button>
-                </div>
-              </div>
-
-              <!-- Excuse Toggle -->
-              <div class="bg-mizan-bg border border-mizan-border rounded-xl p-3.5">
-                <div class="flex items-center justify-between gap-3">
-                  <div>
-                    <div class="text-sm font-bold text-mizan-ink">العذر الشرعي</div>
-                    <p class="text-xs text-mizan-muted mt-0.5">
-                      عند التفعيل، تُحسب البنود المعفاة شرعًا (الصلوات والسنن الرواتب والوتر) كرصيد معفى محفوظ ضمن الإجمالي قبل الخصم.
-                    </p>
-                  </div>
-                  <button
-                    type="button"
-                    role="switch"
-                    aria-checked="${record.hasExcuse ? 'true' : 'false'}"
-                    onclick="MizanActions.setExcuseState(${!record.hasExcuse})"
-                    class="relative inline-flex h-7 w-12 shrink-0 cursor-pointer rounded-full border-2 border-transparent transition-colors duration-200 ${
-                      record.hasExcuse ? 'bg-mizan-accent' : 'bg-stone-300'
-                    }"
-                  >
-                    <span
-                      class="pointer-events-none inline-block h-6 w-6 transform rounded-full bg-white shadow transition duration-200 ${
-                        record.hasExcuse ? '-translate-x-5' : 'translate-x-0'
-                      }"
-                    ></span>
-                  </button>
-                </div>
-
-                ${
-                  record.hasExcuse
-                    ? `<div class="mt-3 pt-3 border-t border-mizan-border">
-                        <label for="excuse-reason-input" class="block text-xs font-semibold text-mizan-muted mb-1.5">
-                          وصف / نوع العذر الشرعي (اختياري)
-                        </label>
-                        <input
-                          id="excuse-reason-input"
-                          type="text"
-                          value="${escapeHtml(record.excuseReason || 'عذر شرعي')}"
-                          onchange="MizanActions.setExcuseReason(this.value)"
-                          placeholder="مثال: عذر شرعي / سفر / مرض"
-                          class="w-full rounded-xl border border-mizan-border bg-white px-3 py-2 text-xs sm:text-sm text-mizan-ink focus:outline-none focus:border-mizan-primary"
-                        />
-                      </div>`
-                    : ''
-                }
-              </div>
-            </section>
-
-            <!-- Cumulative Violations Deduction Card -->
-            <section class="bg-mizan-surface border border-mizan-border rounded-2xl p-5 sm:p-6 shadow-xs">
-              <div class="flex items-center justify-between gap-2 mb-3">
-                <div>
-                  <h2 class="text-lg font-bold text-mizan-ink">خصم تراكمي للمحرمات</h2>
-                  <p class="text-xs text-mizan-muted mt-0.5">يُخصم تراكميًا من الإجمالي المحسوب لإظهار النتيجة الصافية بدقة.</p>
-                </div>
-                <span class="px-3 py-1 rounded-full text-xs font-bold bg-mizan-dangerSoft text-mizan-danger tabular-nums">
-                  اليوم: -${formatPct(score.cumulativeDeduction)}
-                </span>
-              </div>
-
-              <!-- Cross-Day Cumulative Deduction Summary -->
-              <div class="mb-3.5 rounded-xl bg-mizan-bg border border-mizan-border px-3.5 py-2.5 flex items-center justify-between gap-2 text-xs">
-                <span class="text-mizan-muted">
-                  الخصم التراكمي عبر السجل (${recordedDaysCount} ${recordedDaysCount === 1 ? 'يوم' : 'أيام'}):
-                </span>
-                <span class="font-bold text-mizan-danger tabular-nums">-${formatPct(allDaysDeduction)}</span>
-              </div>
-
-              <!-- Quick Prohibited Items Logging -->
-              <div class="mb-3.5">
-                <div class="text-[11px] font-semibold text-mizan-muted mb-2">تسجيل بند محرم سريع</div>
-                <div class="grid grid-cols-1 sm:grid-cols-2 gap-2">
-                  ${CANONICAL_MIZAN_CONFIG.prohibitedItems
-                    .map(
-                      (pItem) => `
-                    <button
-                      type="button"
-                      onclick="MizanActions.logProhibitedItem('${escapeHtml(pItem.id)}')"
-                      class="px-3 py-2 rounded-xl text-xs font-semibold bg-mizan-bg hover:bg-red-50 text-mizan-ink hover:text-mizan-danger border border-mizan-border hover:border-red-200 transition cursor-pointer flex items-center justify-between gap-2"
-                    >
-                      <span class="truncate">${escapeHtml(pItem.label)}</span>
-                      <span class="font-bold text-mizan-danger tabular-nums shrink-0">-${formatPct(pItem.defaultAmount)}</span>
-                    </button>
-                  `
-                    )
-                    .join('')}
-                </div>
-              </div>
-
-              <!-- Quick Deduction Presets -->
-              <div class="grid grid-cols-2 gap-2 mb-4">
-                ${CANONICAL_MIZAN_CONFIG.deductionPresets
-                  .map(
-                    (preset) => `
-                  <button
-                    type="button"
-                    onclick="MizanActions.addDeduction(${preset.amount}, '${escapeHtml(preset.label)}')"
-                    class="px-3 py-2 rounded-xl text-xs font-semibold bg-red-50/80 hover:bg-red-100 text-mizan-danger border border-red-200/80 transition cursor-pointer text-right"
-                  >
-                    ${escapeHtml(preset.label)}
-                  </button>
-                `
-                  )
-                  .join('')}
-              </div>
-
-              <!-- Custom Deduction Form -->
-              <form onsubmit="MizanActions.addCustomDeductionFromForm(event)" class="space-y-2.5 bg-mizan-bg border border-mizan-border rounded-xl p-3.5">
-                <div class="grid grid-cols-1 sm:grid-cols-3 gap-2.5">
-                  <div>
-                    <label for="custom-deduction-amount" class="block text-[11px] font-semibold text-mizan-muted mb-1">
-                      نسبة الخصم (%)
-                    </label>
-                    <input
-                      id="custom-deduction-amount"
-                      type="number"
-                      step="0.5"
-                      min="0.5"
-                      max="100"
-                      placeholder="مثال: 2"
-                      class="w-full rounded-xl border border-mizan-border bg-white px-3 py-2 text-sm tabular-nums focus:outline-none focus:border-mizan-danger"
-                    />
-                  </div>
-                  <div class="sm:col-span-2">
-                    <label for="custom-deduction-note" class="block text-[11px] font-semibold text-mizan-muted mb-1">
-                      بيان المخالفة / المحرم (اختياري)
-                    </label>
-                    <input
-                      id="custom-deduction-note"
-                      type="text"
-                      placeholder="مثال: غيبة أو إطلاق بصر أو تقصير متعمد"
-                      class="w-full rounded-xl border border-mizan-border bg-white px-3 py-2 text-sm focus:outline-none focus:border-mizan-danger"
-                    />
-                  </div>
-                </div>
-                <div class="flex items-center justify-between gap-2 pt-1">
-                  <button
-                    type="submit"
-                    class="px-4 py-2 rounded-xl text-xs font-bold bg-mizan-danger hover:bg-red-900 text-white transition cursor-pointer"
-                  >
-                    إضافة إلى الخصم التراكمي
-                  </button>
-                  ${
-                    record.cumulativeDeduction > 0
-                      ? `<button
-                          type="button"
-                          onclick="MizanActions.clearAllDeductions()"
-                          class="px-3 py-2 rounded-xl text-xs font-semibold text-mizan-muted hover:text-mizan-danger hover:bg-red-50 transition cursor-pointer"
-                        >
-                          تصفير الخصومات
-                        </button>`
-                      : ''
-                  }
-                </div>
-              </form>
-
-              <!-- Deduction Log List -->
-              ${
-                record.deductionLog.length > 0
-                  ? `<div class="mt-4 space-y-2 max-h-52 overflow-y-auto pl-1">
-                      ${record.deductionLog
-                        .map(
-                          (entry) => `
-                        <div class="flex items-center justify-between gap-2 bg-mizan-bg border border-mizan-border rounded-xl px-3 py-2 text-xs">
-                          <div class="min-w-0">
-                            <div class="font-semibold text-mizan-ink truncate">${escapeHtml(entry.note)}</div>
-                            <div class="text-[11px] text-mizan-muted tabular-nums">${escapeHtml(entry.time || '')}</div>
-                          </div>
-                          <div class="flex items-center gap-2 shrink-0">
-                            <span class="font-bold text-mizan-danger tabular-nums">-${formatPct(entry.amount)}</span>
-                            <button
-                              type="button"
-                              onclick="MizanActions.removeDeductionEntry('${escapeHtml(entry.id)}')"
-                              aria-label="حذف الخصم"
-                              class="text-mizan-muted hover:text-mizan-danger px-1.5 py-0.5 rounded transition cursor-pointer"
-                            >
-                              ✕
-                            </button>
-                          </div>
-                        </div>
-                      `
-                        )
-                        .join('')}
-                    </div>`
-                  : `<p class="text-xs text-mizan-muted mt-3">لا توجد خصومات تراكمية مسجلة لهذا اليوم.</p>`
-              }
-            </section>
-
-            <!-- Canonical Weights & Audit Diagnostic Card -->
-            <section class="bg-mizan-surface border border-mizan-border rounded-2xl p-5 sm:p-6 shadow-xs">
-              <div class="flex items-center justify-between gap-2 mb-3">
-                <h2 class="text-base font-bold text-mizan-ink">المرجع الثابت للأوزان (100%)</h2>
-                <span class="inline-flex items-center gap-1 px-2.5 py-0.5 rounded-full text-[11px] font-bold ${
-                  CONFIG_AUDIT.valid ? 'bg-mizan-primarySoft text-mizan-primary' : 'bg-mizan-dangerSoft text-mizan-danger'
-                }">
-                  ${CONFIG_AUDIT.valid ? 'مطابق ومُجمَّد' : 'تحذير'}
-                </span>
-              </div>
-
-              <div class="divide-y divide-mizan-border text-xs">
-                ${score.categoryBreakdown
-                  .map(
-                    (cat) => `
-                  <div class="py-2.5 flex items-center justify-between gap-2">
-                    <div>
-                      <span class="font-semibold text-mizan-ink">${escapeHtml(cat.title)}</span>
-                      <span class="text-mizan-muted mr-1.5">(${formatPct(cat.totalWeight)})</span>
-                    </div>
-                    <div class="font-bold tabular-nums text-mizan-primary">
-                      ${formatPct(cat.effectivePoints)} <span class="text-mizan-muted font-normal">/ ${formatPct(cat.totalWeight)}</span>
-                    </div>
-                  </div>
-                `
-                  )
-                  .join('')}
-              </div>
-
-              <div class="mt-3 pt-3 border-t border-mizan-border flex items-center justify-between text-xs font-bold">
-                <span class="text-mizan-ink">الإجمالي المرجعي المعتمد</span>
-                <span class="text-mizan-primary tabular-nums">${formatPct(CONFIG_AUDIT.computedTotalWeight)}</span>
-              </div>
-
-              <!-- Audit Check Details -->
-              <div class="mt-3 bg-mizan-bg rounded-xl p-3 border border-mizan-border/80 space-y-1">
-                ${CONFIG_AUDIT.checks
-                  .map(
-                    (chk) => `
-                  <div class="text-[11px] flex items-start gap-1.5 ${chk.pass ? 'text-mizan-muted' : 'text-mizan-danger font-semibold'}">
-                    <span>${chk.pass ? '✓' : '✕'}</span>
-                    <span>${escapeHtml(chk.message)}</span>
-                  </div>
-                `
-                  )
-                  .join('')}
-              </div>
-            </section>
-          </aside>
-
-          <!-- Left / Main Checklist Column: All 6 Canonical Categories (7 cols on lg) -->
-          <main class="lg:col-span-7 space-y-5">
-            ${score.categoryBreakdown
-              .map((cat) => {
-                const allCategoryChecked = cat.items.every((i) => i.isChecked);
-                return `
-                  <section class="bg-mizan-surface border border-mizan-border rounded-2xl p-5 sm:p-6 shadow-xs">
-                    <!-- Category Header -->
-                    <div class="flex flex-col sm:flex-row sm:items-center sm:justify-between gap-3 pb-4 border-b border-mizan-border">
-                      <div>
-                        <div class="flex flex-wrap items-center gap-2">
-                          <h2 class="text-lg font-bold text-mizan-ink">${escapeHtml(cat.title)}</h2>
-                          <span class="px-2.5 py-0.5 rounded-full text-xs font-bold bg-mizan-primarySoft text-mizan-primary tabular-nums">
-                            وزن الفئة: ${formatPct(cat.totalWeight)}
-                          </span>
-                          ${
-                            cat.exemptibleByExcuse && score.excuseActive
-                              ? `<span class="px-2 py-0.5 rounded-full text-[11px] font-semibold bg-mizan-accentSoft text-amber-900">
-                                  مشمولة بالعذر الشرعي
-                                </span>`
-                              : ''
-                          }
-                        </div>
-                        <p class="text-xs text-mizan-muted mt-1">${escapeHtml(cat.subtitle)}</p>
-                      </div>
-
-                      <div class="flex items-center gap-3 self-start sm:self-center">
-                        <div class="text-left">
-                          <div class="text-sm font-bold text-mizan-ink tabular-nums">
-                            ${formatPct(cat.effectivePoints)} <span class="text-xs font-normal text-mizan-muted">/ ${formatPct(cat.totalWeight)}</span>
-                          </div>
-                          <div class="text-[11px] text-mizan-muted tabular-nums">
-                            منجز: ${formatPct(cat.completedPoints)}${cat.excusedPoints > 0 ? ` • معفى: ${formatPct(cat.excusedPoints)}` : ''}
-                          </div>
-                        </div>
-
-                        <button
-                          type="button"
-                          onclick="MizanActions.toggleCategoryAll('${escapeHtml(cat.id)}')"
-                          class="px-3 py-1.5 rounded-xl text-xs font-semibold border transition cursor-pointer shrink-0 ${
-                            allCategoryChecked
-                              ? 'bg-mizan-primary text-white border-mizan-primary'
-                              : 'bg-mizan-bg hover:bg-mizan-subtle text-mizan-ink border-mizan-border'
-                          }"
-                        >
-                          ${allCategoryChecked ? 'إلغاء الكل' : 'تحديد الكل'}
-                        </button>
-                      </div>
-                    </div>
-
-                    <!-- Category Progress Bar -->
-                    <div class="w-full h-2 rounded-full bg-mizan-subtle overflow-hidden my-3.5">
-                      <div
-                        class="h-full rounded-full bg-mizan-primary transition-all duration-300"
-                        style="width: ${Math.min(100, (cat.effectivePoints / cat.totalWeight) * 100)}%"
-                      ></div>
-                    </div>
-
-                    <!-- Items Checklist -->
-                    <div class="space-y-2.5">
-                      ${cat.items
-                        .map((item) => {
-                          let rowClasses = 'bg-mizan-bg/70 hover:bg-mizan-subtle/70 border-mizan-border';
-                          let badgeHtml = `<span class="px-2.5 py-1 rounded-lg text-xs font-bold bg-white text-mizan-ink border border-mizan-border tabular-nums">+${formatPct(item.weight)}</span>`;
-
-                          if (item.isChecked) {
-                            rowClasses = 'bg-emerald-50/80 border-emerald-300';
-                            badgeHtml = `<span class="px-2.5 py-1 rounded-lg text-xs font-bold bg-mizan-primary text-white tabular-nums">✓ +${formatPct(item.weight)}</span>`;
-                          } else if (item.isItemExempt) {
-                            rowClasses = 'bg-amber-50/80 border-amber-300';
-                            badgeHtml = `<span class="px-2.5 py-1 rounded-lg text-xs font-bold bg-mizan-accentSoft text-amber-900 border border-amber-200 tabular-nums">عذر شرعي (${formatPct(item.weight)})</span>`;
-                          }
-
-                          return `
-                            <label
-                              for="item-${escapeHtml(item.id)}"
-                              class="flex items-center justify-between gap-3 p-3.5 rounded-xl border transition cursor-pointer select-none ${rowClasses}"
-                            >
-                              <div class="flex items-center gap-3 min-w-0">
-                                <input
-                                  id="item-${escapeHtml(item.id)}"
-                                  type="checkbox"
-                                  ${item.isChecked ? 'checked' : ''}
-                                  onchange="MizanActions.toggleItem('${escapeHtml(item.id)}')"
-                                  class="w-5 h-5 rounded accent-mizan-primary cursor-pointer shrink-0"
-                                />
-                                <span class="text-sm sm:text-base font-medium text-mizan-ink truncate">
-                                  ${escapeHtml(item.label)}
-                                </span>
-                              </div>
-                              <div class="shrink-0">
-                                ${badgeHtml}
-                              </div>
-                            </label>
-                          `;
-                        })
-                        .join('')}
-                    </div>
-                  </section>
-                `;
-              })
-              .join('')}
-
-            <!-- Daily Reflection Notes Card -->
-            <section class="bg-mizan-surface border border-mizan-border rounded-2xl p-5 sm:p-6 shadow-xs">
-              <label for="daily-notes-textarea" class="block text-base font-bold text-mizan-ink mb-1">
-                خاطرة محاسبة اليوم وملاحظات المراجعة
-              </label>
-              <p class="text-xs text-mizan-muted mb-3">
-                تُسجَّل تلقائيًا لهذا التاريخ دون التأثير على الأوزان المرجعية الثابتة.
-              </p>
-              <textarea
-                id="daily-notes-textarea"
-                rows="3"
-                oninput="MizanActions.updateNotes(this.value)"
-                placeholder="اكتب ما تود مراجعته أو تثبيته في يومك..."
-                class="w-full rounded-xl border border-mizan-border bg-mizan-bg p-3.5 text-sm text-mizan-ink focus:outline-none focus:border-mizan-primary"
-              >${escapeHtml(record.notes || '')}</textarea>
-            </section>
-          </main>
-        </div>
-      `;
+        state.profile.lastSync = new Date().toLocaleTimeString("ar-SA", { hour: "2-digit", minute: "2-digit" });
+        saveState();
+        updateHeaderProfile();
+        showSyncStatus("تمت المزامنة وحفظ بياناتك في السحابة بنجاح.", "ok");
+      } catch (e) {
+        showSyncStatus("حدث خطأ أثناء الاتصال بالسحابة.", "err");
+      }
     }
 
-    // تشغيل التطبيق عند اكتمال تحميل الصفحة
-    window.addEventListener('DOMContentLoaded', () => {
-      renderApp();
+    function showSyncStatus(msg, type) {
+      const el = document.getElementById("sync-status");
+      el.textContent = msg;
+      el.className = "status-msg show status-" + type;
+    }
+
+    // Daily Checklist Rendering
+    function todayStr() {
+      const d = new Date();
+      return d.toISOString().split("T")[0];
+    }
+
+    function getActiveDate() {
+      return document.getElementById("selected-date").value || todayStr();
+    }
+
+    function toggleTask(taskId) {
+      const date = getActiveDate();
+      if (!state.records[date]) state.records[date] = {};
+      state.records[date][taskId] = !state.records[date][taskId];
+      saveState();
+      renderDaily();
+    }
+
+    function calcDayScore(date) {
+      const rec = state.records[date] || {};
+      let earned = 0, total = 0;
+      CATEGORIES.forEach(cat => {
+        cat.items.forEach(it => {
+          total += it.weight;
+          if (rec[it.id]) earned += it.weight;
+        });
+      });
+      return { earned, total, pct: total ? Math.round((earned / total) * 100) : 0 };
+    }
+
+    function renderDaily() {
+      const date = getActiveDate();
+      const rec = state.records[date] || {};
+      const container = document.getElementById("categories-container");
+      container.innerHTML = CATEGORIES.map(cat => `
+        <div class="card">
+          <div class="card-title">${cat.title}</div>
+          ${cat.items.map(it => {
+            const done = !!rec[it.id];
+            return `
+              <div class="task-item ${done ? 'done' : ''}" onclick="toggleTask('${it.id}')">
+                <div class="task-left">
+                  <div class="check-circle">${done ? '✓' : ''}</div>
+                  <span style="font-weight:600; font-size:0.92rem;">${it.label}</span>
+                </div>
+                <span class="weight-badge">${it.weight}%</span>
+              </div>
+            `;
+          }).join("")}
+        </div>
+      `).join("");
+
+      const { earned, total, pct } = calcDayScore(date);
+      document.getElementById("score-ring").style.setProperty("--pct", pct);
+      document.getElementById("score-pct").textContent = pct + "%";
+      document.getElementById("score-points").textContent = `${earned} / ${total}`;
+      document.getElementById("score-bar").style.width = pct + "%";
+      document.getElementById("score-remark").textContent =
+        pct >= 90 ? "ما شاء الله، يوم عامر بالطاعة والثبات!" :
+        pct >= 60 ? "أداء طيب، استكمل ما تبقى قبل نهاية يومك." :
+        "ابدأ بخطوة صادقة، فالقليل الدائم خير من الكثير المنقطع.";
+
+      document.getElementById("daily-note").value = state.notes[date] || "";
+    }
+
+    // Stats Rendering
+    function renderStats() {
+      const bars7 = document.getElementById("stats-7d-bars");
+      let sum = 0;
+      let html7 = "";
+      for (let i = 6; i >= 0; i--) {
+        const d = new Date();
+        d.setDate(d.getDate() - i);
+        const ds = d.toISOString().split("T")[0];
+        const { pct } = calcDayScore(ds);
+        sum += pct;
+        const label = ds.slice(5);
+        html7 += `
+          <div class="stat-row">
+            <div class="stat-label">${label}</div>
+            <div class="stat-bar-wrap"><div class="stat-bar-val" style="width:${pct}%;"></div></div>
+            <div style="width:38px; text-align:left; font-weight:700;">${pct}%</div>
+          </div>
+        `;
+      }
+      bars7.innerHTML = html7;
+      document.getElementById("avg-7d").textContent = Math.round(sum / 7) + "%";
+
+      const catBars = document.getElementById("stats-cat-bars");
+      catBars.innerHTML = CATEGORIES.map(cat => {
+        let earned = 0, possible = 0;
+        for (let i = 0; i < 7; i++) {
+          const d = new Date();
+          d.setDate(d.getDate() - i);
+          const ds = d.toISOString().split("T")[0];
+          const rec = state.records[ds] || {};
+          cat.items.forEach(it => {
+            possible += it.weight;
+            if (rec[it.id]) earned += it.weight;
+          });
+        }
+        const pct = possible ? Math.round((earned / possible) * 100) : 0;
+        return `
+          <div class="stat-row">
+            <div class="stat-label" style="width:120px;">${cat.title}</div>
+            <div class="stat-bar-wrap"><div class="stat-bar-val" style="width:${pct}%;"></div></div>
+            <div style="width:38px; text-align:left; font-weight:700;">${pct}%</div>
+          </div>
+        `;
+      }).join("");
+    }
+
+    // Navigation
+    function switchTab(tab) {
+      document.querySelectorAll(".view").forEach(v => v.classList.remove("active"));
+      document.querySelectorAll(".nav-btn").forEach(b => b.classList.remove("active"));
+      document.getElementById("view-" + tab).classList.add("active");
+      document.getElementById("nav-" + tab).classList.add("active");
+      if (tab === "stats") renderStats();
+    }
+
+    function hydrateProfileInputs() {
+      document.getElementById("acc-username").value = state.profile.username || "";
+      document.getElementById("acc-password").value = state.profile.password || "";
+      selectGender(state.profile.gender || "male");
+      updateHeaderProfile();
+    }
+
+    // Init
+    document.getElementById("selected-date").value = todayStr();
+    document.getElementById("selected-date").addEventListener("change", renderDaily);
+    document.getElementById("daily-note").addEventListener("input", (e) => {
+      state.notes[getActiveDate()] = e.target.value;
+      saveState();
     });
+
+    applyTheme(state.theme || "emerald");
+    hydrateProfileInputs();
+    renderDaily();
+
+    if ("serviceWorker" in navigator) {
+      navigator.serviceWorker.register("./sw.js").catch(() => {});
+    }
   </script>
 </body>
 </html>
