@@ -1,1047 +1,1098 @@
 <!DOCTYPE html>
-<html lang="ar" dir="rtl">
+<html lang="ar" dir="rtl" data-theme="emerald">
 <head>
   <meta charset="UTF-8" />
-  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no, viewport-fit=cover" />
-  <meta name="theme-color" content="#0F766E" />
-  <meta name="apple-mobile-web-app-capable" content="yes" />
-  <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent" />
-  <meta name="apple-mobile-web-app-title" content="ميزان" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
+  <meta name="theme-color" content="#0F766E" id="meta-theme-color" />
+  <title>ميزان — المحاسبة اليومية</title>
   <link rel="manifest" href="manifest.json" />
+  <link rel="icon" type="image/png" href="icons/icon-192.png" />
   <link rel="apple-touch-icon" href="icons/icon-192.png" />
-  <title>ميزان — محاسبة النفس اليومية</title>
   <style>
-    :root {
+    :root, [data-theme="emerald"] {
       --primary: #0F766E;
       --primary-dark: #115E59;
-      --primary-light: #CCFBF1;
-      --gold: #D97706;
-      --gold-light: #FEF3C7;
-      --danger: #DC2626;
-      --danger-light: #FEE2E2;
-      --bg: #F3F6F5;
+      --primary-soft: #CCFBF1;
+      --accent: #D97706;
+      --bg: #F8FAFC;
       --card: #FFFFFF;
       --text: #0F172A;
       --muted: #64748B;
       --border: #E2E8F0;
-      --safe-top: env(safe-area-inset-top, 0px);
-      --safe-bottom: env(safe-area-inset-bottom, 0px);
+      --danger: #DC2626;
+      --success: #16A34A;
     }
-    * { box-sizing: border-box; margin: 0; padding: 0; -webkit-tap-highlight-color: transparent; font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Tahoma, Arial, sans-serif; }
-    html, body { height: 100%; overflow: hidden; background: var(--bg); color: var(--text); }
-    .app-shell {
-      max-width: 480px; margin: 0 auto; height: 100%; display: flex; flex-direction: column;
-      background: var(--bg); position: relative; box-shadow: 0 0 30px rgba(0,0,0,0.06);
+    [data-theme="sapphire"] {
+      --primary: #1E40AF;
+      --primary-dark: #1E3A8A;
+      --primary-soft: #DBEAFE;
+      --accent: #0284C7;
+      --bg: #F8FAFC;
+      --card: #FFFFFF;
+      --text: #0F172A;
+      --muted: #64748B;
+      --border: #E2E8F0;
     }
-    .top-bar {
-      background: linear-gradient(135deg, var(--primary-dark), var(--primary));
-      color: #fff; padding: calc(12px + var(--safe-top)) 16px 14px; border-bottom-left-radius: 22px; border-bottom-right-radius: 22px;
-      flex-shrink: 0; z-index: 10;
+    [data-theme="olive"] {
+      --primary: #3F6212;
+      --primary-dark: #365314;
+      --primary-soft: #ECFCCB;
+      --accent: #B45309;
+      --bg: #FAF9F5;
+      --card: #FFFFFF;
+      --text: #1C1917;
+      --muted: #57534E;
+      --border: #E7E5E4;
     }
-    .top-row { display: flex; justify-content: space-between; align-items: center; margin-bottom: 10px; }
-    .app-title { font-size: 17px; font-weight: 800; display: flex; align-items: center; gap: 6px; }
-    .user-name-pill {
-      background: rgba(255,255,255,0.18); border: 1px solid rgba(255,255,255,0.3); color: #fff;
-      padding: 4px 12px; border-radius: 999px; font-size: 12.5px; font-weight: 800; cursor: pointer;
+    [data-theme="burgundy"] {
+      --primary: #881337;
+      --primary-dark: #4C0519;
+      --primary-soft: #FFE4E6;
+      --accent: #CA8A04;
+      --bg: #FFFBFB;
+      --card: #FFFFFF;
+      --text: #1F2937;
+      --muted: #6B7280;
+      --border: #F3E8EA;
     }
-    .score-card {
-      background: rgba(255,255,255,0.13); border-radius: 16px; padding: 10px 14px;
-      display: flex; align-items: center; justify-content: space-between; gap: 12px;
+    [data-theme="violet"] {
+      --primary: #5B21B6;
+      --primary-dark: #4C1D95;
+      --primary-soft: #EDE9FE;
+      --accent: #7C3AED;
+      --bg: #FAF8FF;
+      --card: #FFFFFF;
+      --text: #1E1B4B;
+      --muted: #64748B;
+      --border: #E9E5F5;
     }
-    .score-main { display: flex; align-items: baseline; gap: 4px; }
-    .score-num { font-size: 34px; font-weight: 900; line-height: 1; }
-    .score-pct { font-size: 16px; font-weight: 700; opacity: 0.9; }
-    .score-meta { font-size: 11px; line-height: 1.5; text-align: left; }
-    .badge-info { display: inline-block; background: rgba(255,255,255,0.2); padding: 2px 7px; border-radius: 8px; margin-bottom: 2px; }
-    .progress-track { width: 100%; height: 6px; background: rgba(255,255,255,0.22); border-radius: 999px; margin-top: 8px; overflow: hidden; }
-    .progress-fill { height: 100%; background: #FBBF24; border-radius: 999px; transition: width 0.35s ease; }
+    [data-theme="sand"] {
+      --primary: #78350F;
+      --primary-dark: #451A03;
+      --primary-soft: #FEF3C7;
+      --accent: #D97706;
+      --bg: #FDFBF7;
+      --card: #FFFFFF;
+      --text: #292524;
+      --muted: #78716C;
+      --border: #EFECE6;
+    }
+    [data-theme="dark-navy"] {
+      --primary: #14B8A6;
+      --primary-dark: #0D9488;
+      --primary-soft: #134E4A;
+      --accent: #FBBF24;
+      --bg: #0F172A;
+      --card: #1E293B;
+      --text: #F8FAFC;
+      --muted: #94A3B8;
+      --border: #334155;
+    }
+    [data-theme="dark-charcoal"] {
+      --primary: #F59E0B;
+      --primary-dark: #D97706;
+      --primary-soft: #451A03;
+      --accent: #34D399;
+      --bg: #18181B;
+      --card: #27272A;
+      --text: #FAFAFA;
+      --muted: #A1A1AA;
+      --border: #3F3F46;
+    }
 
-    .main-view { flex: 1; overflow-y: auto; padding: 12px 14px; display: flex; flex-direction: column; gap: 9px; }
-    .tab-pane { display: none; flex-direction: column; gap: 9px; height: 100%; }
-    .tab-pane.active { display: flex; }
+    * { box-sizing: border-box; -webkit-tap-highlight-color: transparent; }
+    body {
+      margin: 0;
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Tahoma, Arial, sans-serif;
+      background: var(--bg);
+      color: var(--text);
+      padding-bottom: 84px;
+      transition: background 0.25s, color 0.25s;
+    }
 
+    /* Header */
+    .app-header {
+      background: linear-gradient(135deg, var(--primary), var(--primary-dark));
+      color: #fff;
+      padding: 16px 18px 20px;
+      border-bottom-left-radius: 22px;
+      border-bottom-right-radius: 22px;
+      box-shadow: 0 4px 14px rgba(0,0,0,0.12);
+      position: sticky;
+      top: 0;
+      z-index: 30;
+    }
+    .header-top {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+    }
+    .brand {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+    }
+    .brand-logo {
+      width: 40px;
+      height: 40px;
+      border-radius: 12px;
+      background: rgba(255,255,255,0.14);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      padding: 5px;
+    }
+    .brand h1 {
+      margin: 0;
+      font-size: 1.25rem;
+      font-weight: 800;
+      letter-spacing: 0.2px;
+    }
+    .brand span {
+      display: block;
+      font-size: 0.76rem;
+      opacity: 0.88;
+    }
+    .user-chip {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      background: rgba(255,255,255,0.16);
+      padding: 5px 10px 5px 6px;
+      border-radius: 999px;
+      font-size: 0.82rem;
+      cursor: pointer;
+    }
+    .user-chip img {
+      width: 28px;
+      height: 28px;
+      border-radius: 50%;
+      object-fit: cover;
+      background: #fff;
+    }
+
+    /* Container & Cards */
+    .container {
+      max-width: 640px;
+      margin: 0 auto;
+      padding: 14px;
+    }
     .card {
-      background: var(--card); border-radius: 14px; padding: 12px 13px;
-      border: 1px solid var(--border); box-shadow: 0 1px 3px rgba(0,0,0,0.03);
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: 18px;
+      padding: 16px;
+      margin-bottom: 14px;
+      box-shadow: 0 2px 8px rgba(0,0,0,0.03);
     }
-    .prayer-item {
-      display: flex; justify-content: space-between; align-items: center; cursor: pointer;
-      transition: transform 0.12s ease, border-color 0.2s;
+    .card-title {
+      font-size: 1rem;
+      font-weight: 700;
+      margin: 0 0 12px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
     }
-    .prayer-item:active { transform: scale(0.985); }
-    .prayer-item.done { border-right: 4px solid var(--primary); }
-    .p-name { font-size: 15px; font-weight: 800; }
-    .p-status { font-size: 12px; color: var(--muted); margin-top: 2px; }
-    .p-score {
-      background: var(--primary-light); color: var(--primary-dark); font-weight: 800;
-      font-size: 13px; padding: 5px 10px; border-radius: 10px; min-width: 58px; text-align: center;
-    }
-    .p-score.empty { background: #F1F5F9; color: var(--muted); }
 
-    .excuse-bar, .daily-sync-row {
-      display: flex; justify-content: space-between; align-items: center; gap: 10px;
-      background: #F8FAFC; border: 1px solid var(--border); border-radius: 12px; padding: 10px 12px; margin-bottom: 10px;
+    /* Date Bar & Score */
+    .date-bar {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
     }
-    .excuse-bar { background: #FFFBEB; border-color: #FDE68A; margin-bottom: 0; }
-    .switch { position: relative; display: inline-block; width: 44px; height: 24px; flex-shrink: 0; }
-    .switch input { opacity: 0; width: 0; height: 0; }
-    .slider {
-      position: absolute; cursor: pointer; inset: 0; background-color: #CBD5E1; transition: .25s; border-radius: 24px;
+    .date-bar input[type="date"] {
+      background: var(--bg);
+      color: var(--text);
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      padding: 7px 10px;
+      font-family: inherit;
+      font-size: 0.9rem;
     }
-    .slider:before {
-      position: absolute; content: ""; height: 18px; width: 18px; left: 3px; bottom: 3px;
-      background-color: white; transition: .25s; border-radius: 50%;
+    .score-box {
+      display: flex;
+      align-items: center;
+      gap: 14px;
+      margin-top: 12px;
     }
-    input:checked + .slider { background-color: var(--primary); }
-    #excuseToggle:checked + .slider { background-color: var(--gold); }
-    input:checked + .slider:before { transform: translateX(20px); }
+    .score-ring {
+      width: 68px;
+      height: 68px;
+      border-radius: 50%;
+      background: conic-gradient(var(--primary) calc(var(--pct, 0) * 1%), var(--border) 0);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      flex-shrink: 0;
+    }
+    .score-ring-inner {
+      width: 54px;
+      height: 54px;
+      border-radius: 50%;
+      background: var(--card);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-weight: 800;
+      font-size: 0.95rem;
+      color: var(--primary);
+    }
+    .progress-track {
+      width: 100%;
+      height: 8px;
+      background: var(--border);
+      border-radius: 99px;
+      overflow: hidden;
+      margin-top: 6px;
+    }
+    .progress-fill {
+      height: 100%;
+      background: var(--primary);
+      border-radius: 99px;
+      transition: width 0.3s ease;
+    }
 
-    .grid-2 { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; }
-    .toggle-btn {
-      background: var(--card); border: 1.5px solid var(--border); border-radius: 13px; padding: 11px 10px;
-      text-align: right; cursor: pointer; display: flex; flex-direction: column; justify-content: space-between; gap: 4px;
+    /* Checklist Items */
+    .task-item {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding: 11px 12px;
+      border: 1px solid var(--border);
+      border-radius: 13px;
+      margin-bottom: 8px;
+      cursor: pointer;
+      transition: all 0.18s;
+      user-select: none;
     }
-    .toggle-btn.active { background: var(--primary-light); border-color: var(--primary); }
-    .t-title { font-size: 13.5px; font-weight: 800; color: var(--text); }
-    .t-sub { font-size: 11.5px; font-weight: 700; color: var(--primary-dark); }
+    .task-item.done {
+      background: var(--primary-soft);
+      border-color: var(--primary);
+    }
+    [data-theme="dark-navy"] .task-item.done,
+    [data-theme="dark-charcoal"] .task-item.done {
+      background: rgba(20, 184, 166, 0.16);
+    }
+    .task-left {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+    }
+    .check-circle {
+      width: 22px;
+      height: 22px;
+      border-radius: 50%;
+      border: 2px solid var(--muted);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 13px;
+      color: #fff;
+      flex-shrink: 0;
+    }
+    .task-item.done .check-circle {
+      background: var(--primary);
+      border-color: var(--primary);
+    }
+    .weight-badge {
+      font-size: 0.75rem;
+      font-weight: 700;
+      padding: 3px 8px;
+      border-radius: 8px;
+      background: var(--bg);
+      color: var(--muted);
+      border: 1px solid var(--border);
+    }
 
-    .chip-wrap { display: flex; flex-wrap: wrap; gap: 6px; margin-top: 7px; }
-    .deed-chip {
-      border: 1px solid var(--border); background: #F8FAFC; padding: 6px 10px; border-radius: 999px;
-      font-size: 12px; font-weight: 700; cursor: pointer;
+    /* Buttons & Inputs */
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 7px;
+      padding: 10px 14px;
+      border-radius: 12px;
+      border: none;
+      font-family: inherit;
+      font-size: 0.9rem;
+      font-weight: 700;
+      cursor: pointer;
+      transition: opacity 0.2s, transform 0.1s;
     }
-    .deed-chip.active { background: var(--primary); color: #fff; border-color: var(--primary); }
-    .custom-row { display: flex; gap: 6px; margin-top: 8px; }
-    .custom-row input, .field-input {
-      flex: 1; border: 1px solid var(--border); border-radius: 10px; padding: 8px 10px; font-size: 13px; outline: none; background: #fff;
-    }
-    .custom-row button, .btn-primary {
-      background: var(--primary); color: #fff; border: none; border-radius: 10px; padding: 8px 14px; font-weight: 800; font-size: 12.5px; cursor: pointer;
-    }
-    .btn-secondary {
-      background: #F1F5F9; color: var(--text); border: 1px solid var(--border); border-radius: 10px; padding: 8px 12px; font-weight: 800; font-size: 12px; cursor: pointer;
-    }
-    .sin-row { display: flex; justify-content: space-between; align-items: center; padding: 7px 0; border-bottom: 1px solid #F1F5F9; }
-    .sin-row:last-child { border-bottom: none; padding-bottom: 0; }
-    .counter-box { display: flex; align-items: center; gap: 8px; }
-    .cnt-btn {
-      width: 28px; height: 28px; border-radius: 8px; border: 1px solid var(--border); background: #F8FAFC;
-      font-size: 16px; font-weight: 800; cursor: pointer;
-    }
-    .cnt-btn.plus { background: var(--danger-light); color: var(--danger); border-color: #FCA5A5; }
+    .btn:active { transform: scale(0.98); }
+    .btn-primary { background: var(--primary); color: #fff; }
+    .btn-outline { background: transparent; color: var(--primary); border: 1.5px solid var(--primary); }
+    .btn-ghost { background: var(--bg); color: var(--text); border: 1px solid var(--border); }
+    .btn-danger { background: #FEE2E2; color: #B91C1C; }
+    .btn-block { width: 100%; }
 
-    .seg-bar { display: grid; grid-template-columns: repeat(4, 1fr); background: #E2E8F0; padding: 3px; border-radius: 11px; gap: 3px; }
-    .seg-btn {
-      border: none; background: transparent; padding: 6px 4px; border-radius: 8px; font-size: 12px; font-weight: 800; cursor: pointer; color: var(--muted);
+    .field { margin-bottom: 12px; }
+    .field label {
+      display: block;
+      font-size: 0.84rem;
+      font-weight: 700;
+      margin-bottom: 5px;
+      color: var(--muted);
     }
-    .seg-btn.active { background: #fff; color: var(--primary-dark); box-shadow: 0 1px 2px rgba(0,0,0,0.08); }
-    .chart-bars { display: flex; align-items: flex-end; justify-content: space-between; height: 115px; gap: 6px; padding-top: 14px; }
-    .bar-col { flex: 1; display: flex; flex-direction: column; align-items: center; height: 100%; justify-content: flex-end; gap: 4px; }
-    .bar-val { font-size: 10px; font-weight: 800; color: var(--primary-dark); }
-    .bar-fill { width: 100%; max-width: 26px; background: var(--primary); border-radius: 6px 6px 2px 2px; transition: height 0.3s; min-height: 2px; }
-    .bar-lbl { font-size: 10px; color: var(--muted); font-weight: 700; }
+    .input {
+      width: 100%;
+      padding: 10px 12px;
+      border-radius: 12px;
+      border: 1px solid var(--border);
+      background: var(--bg);
+      color: var(--text);
+      font-family: inherit;
+      font-size: 0.95rem;
+    }
 
+    /* Gender Selector Cards (Modern Flat Editorial Avatars) */
+    .gender-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 12px;
+    }
+    .gender-card {
+      border: 2px solid var(--border);
+      border-radius: 16px;
+      padding: 12px;
+      text-align: center;
+      cursor: pointer;
+      background: var(--bg);
+      transition: all 0.2s;
+    }
+    .gender-card.selected {
+      border-color: var(--primary);
+      background: var(--primary-soft);
+    }
+    [data-theme="dark-navy"] .gender-card.selected,
+    [data-theme="dark-charcoal"] .gender-card.selected {
+      background: rgba(20, 184, 166, 0.16);
+    }
+    .gender-card img {
+      width: 72px;
+      height: 72px;
+      border-radius: 50%;
+      display: block;
+      margin: 0 auto 8px;
+      object-fit: cover;
+    }
+    .gender-card span {
+      font-weight: 800;
+      font-size: 0.92rem;
+    }
+
+    /* Theme Swatches (8 themes) */
+    .theme-grid {
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 10px;
+    }
+    .theme-swatch {
+      border: 2px solid var(--border);
+      border-radius: 14px;
+      padding: 8px 4px;
+      text-align: center;
+      cursor: pointer;
+      background: var(--bg);
+      font-size: 0.76rem;
+      font-weight: 700;
+    }
+    .theme-swatch.active {
+      border-color: var(--primary);
+      box-shadow: 0 0 0 2px var(--primary-soft);
+    }
+    .swatch-dot {
+      width: 28px;
+      height: 28px;
+      border-radius: 50%;
+      margin: 0 auto 5px;
+      border: 2px solid rgba(255,255,255,0.8);
+      box-shadow: 0 2px 5px rgba(0,0,0,0.15);
+    }
+
+    /* Safe Account Switcher Box */
+    .switch-panel {
+      margin-top: 12px;
+      padding: 14px;
+      border-radius: 14px;
+      border: 1.5px dashed var(--primary);
+      background: var(--bg);
+    }
+    .active-session-banner {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      background: var(--primary-soft);
+      color: var(--primary-dark);
+      padding: 8px 12px;
+      border-radius: 10px;
+      font-size: 0.82rem;
+      font-weight: 700;
+      margin-bottom: 10px;
+    }
+    [data-theme="dark-navy"] .active-session-banner,
+    [data-theme="dark-charcoal"] .active-session-banner {
+      color: var(--text);
+      background: rgba(20, 184, 166, 0.2);
+    }
+
+    /* Stats Bars */
+    .stat-row {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      margin-bottom: 10px;
+      font-size: 0.85rem;
+    }
+    .stat-label { width: 92px; flex-shrink: 0; font-weight: 700; }
+    .stat-bar-wrap { flex: 1; height: 10px; background: var(--border); border-radius: 99px; overflow: hidden; }
+    .stat-bar-val { height: 100%; background: var(--primary); border-radius: 99px; }
+
+    /* Bottom Navigation */
     .bottom-nav {
-      background: #fff; border-top: 1px solid var(--border); display: grid; grid-template-columns: repeat(5, 1fr);
-      padding: 6px 2px calc(6px + var(--safe-bottom)); flex-shrink: 0;
+      position: fixed;
+      bottom: 0;
+      left: 0;
+      right: 0;
+      background: var(--card);
+      border-top: 1px solid var(--border);
+      display: flex;
+      justify-content: space-around;
+      padding: 8px 6px calc(8px + env(safe-area-inset-bottom));
+      z-index: 40;
     }
-    .nav-item {
-      border: none; background: none; display: flex; flex-direction: column; align-items: center; gap: 2px;
-      color: var(--muted); font-size: 10px; font-weight: 700; cursor: pointer; padding: 4px 0;
+    .nav-btn {
+      background: none;
+      border: none;
+      color: var(--muted);
+      font-family: inherit;
+      font-size: 0.76rem;
+      font-weight: 700;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 4px;
+      cursor: pointer;
+      padding: 4px 12px;
+      border-radius: 12px;
     }
-    .nav-item.active { color: var(--primary); }
-    .nav-icon { font-size: 17px; }
+    .nav-btn.active {
+      color: var(--primary);
+      background: var(--primary-soft);
+    }
+    [data-theme="dark-navy"] .nav-btn.active,
+    [data-theme="dark-charcoal"] .nav-btn.active {
+      background: rgba(20, 184, 166, 0.16);
+    }
 
-    .overlay {
-      position: fixed; inset: 0; background: rgba(15,23,42,0.55); display: none; align-items: flex-end; justify-content: center; z-index: 50;
+    .view { display: none; }
+    .view.active { display: block; }
+    .status-msg {
+      margin-top: 10px;
+      padding: 9px 12px;
+      border-radius: 10px;
+      font-size: 0.83rem;
+      font-weight: 600;
+      display: none;
     }
-    .overlay.show { display: flex; }
-    .sheet {
-      background: #fff; width: 100%; max-width: 480px; border-top-left-radius: 22px; border-top-right-radius: 22px;
-      padding: 16px 16px calc(18px + var(--safe-bottom)); animation: slideUp 0.2s ease-out;
-    }
-    @keyframes slideUp { from { transform: translateY(100%); } to { transform: translateY(0); } }
-    .opt-btn {
-      width: 100%; display: flex; justify-content: space-between; align-items: center; padding: 11px 13px;
-      border: 1.5px solid var(--border); border-radius: 12px; background: #fff; margin-top: 8px; cursor: pointer; font-size: 13.5px; font-weight: 700;
-    }
-    .opt-btn.selected { border-color: var(--primary); background: var(--primary-light); color: var(--primary-dark); }
-
-    .auth-modal {
-      position: fixed; inset: 0; background: rgba(15,23,42,0.78); display: none; align-items: center; justify-content: center; padding: 16px; z-index: 100; overflow-y: auto;
-    }
-    .auth-modal.show { display: flex; }
-    .auth-card {
-      background: #fff; border-radius: 22px; padding: 20px 18px; max-width: 410px; width: 100%; text-align: center;
-    }
-    .auth-tabs {
-      display: grid; grid-template-columns: 1fr 1fr; gap: 6px; background: #F1F5F9; padding: 4px; border-radius: 12px; margin: 12px 0;
-    }
-    .auth-tab-btn {
-      border: none; background: transparent; padding: 8px; border-radius: 9px; font-weight: 800; font-size: 12.5px; cursor: pointer; color: var(--muted);
-    }
-    .auth-tab-btn.active { background: #fff; color: var(--primary-dark); box-shadow: 0 1px 3px rgba(0,0,0,0.08); }
-    .gender-choice {
-      display: grid; grid-template-columns: 1fr 1fr; gap: 10px; margin-top: 6px;
-    }
-    .g-card {
-      border: 2px solid var(--border); border-radius: 14px; padding: 10px 8px; cursor: pointer; background: #F8FAFC;
-    }
-    .g-card.selected { border-color: var(--primary); background: var(--primary-light); }
-    .form-group { display: flex; flex-direction: column; gap: 4px; margin-bottom: 9px; text-align: right; }
-    .form-label { font-size: 12px; font-weight: 800; color: var(--text); }
-    .status-msg { font-size: 12px; font-weight: 700; margin-top: 8px; padding: 8px 10px; border-radius: 10px; display: none; text-align: right; }
+    .status-msg.show { display: block; }
+    .status-ok { background: #DCFCE7; color: #166534; }
+    .status-err { background: #FEE2E2; color: #991B1B; }
+    .status-info { background: #E0F2FE; color: #075985; }
   </style>
 </head>
 <body>
-  <div class="app-shell">
-    <div class="auth-modal show" id="authModal">
-      <div class="auth-card">
-        <div style="font-size:32px; margin-bottom:2px;">⚖️</div>
-        <h2 style="font-size:18px; font-weight:900; color:var(--primary-dark);">تطبيق ميزان</h2>
-        <p style="font-size:12px; color:var(--muted); margin-top:2px;">أنشئ حساباً جديداً أو سجّل دخولك لاستعادة بياناتك تلقائياً</p>
 
-        <div class="auth-tabs">
-          <button class="auth-tab-btn active" id="authTabSignup" onclick="switchAuthMode('signup')">إنشاء حساب جديد</button>
-          <button class="auth-tab-btn" id="authTabLogin" onclick="switchAuthMode('login')">دخول واستعادة الحساب</button>
+  <!-- Header -->
+  <header class="app-header">
+    <div class="header-top">
+      <div class="brand">
+        <!-- 1-A First-of-the-month Crescent SVG Icon -->
+        <div class="brand-logo" aria-hidden="true">
+          <svg width="28" height="28" viewBox="0 0 64 64" fill="none">
+            <path d="M35 8C47.5 9.8 56 20.5 56 33.2C56 47.2 44.6 58.5 30.6 58.5C21.2 58.5 13 53.4 8.6 45.8C12.2 47.4 16.2 48.2 20.4 48.2C36.4 48.2 49.4 35.2 49.4 19.2C49.4 15.1 48.5 11.2 47 7.7C43.2 7.5 39.1 7.6 35 8Z" fill="#FEF3C7"/>
+          </svg>
         </div>
-
-        <div id="signupForm">
-          <div class="form-group">
-            <label class="form-label" for="regUsername">اسم المستخدم *</label>
-            <input type="text" id="regUsername" class="field-input" placeholder="مثال: abdullah_88 أو أبو محمد" />
-          </div>
-          <div class="form-group">
-            <label class="form-label" for="regPassword">كلمة المرور *</label>
-            <input type="password" id="regPassword" class="field-input" placeholder="اختر كلمة مرور لحماية حسابك" />
-          </div>
-          <div class="form-group">
-            <label class="form-label" for="regEmail">البريد الإلكتروني (اختياري)</label>
-            <input type="email" id="regEmail" class="field-input" placeholder="example@email.com" />
-          </div>
-          <div class="form-group">
-            <label class="form-label">الصفة</label>
-            <div class="gender-choice">
-              <div class="g-card selected" id="choice-male" onclick="pickGender('male')">
-                <div style="font-size:22px;">🕌</div>
-                <div style="font-weight:800; font-size:13px; margin-top:2px;">رجل</div>
-              </div>
-              <div class="g-card" id="choice-female" onclick="pickGender('female')">
-                <div style="font-size:22px;">🌙</div>
-                <div style="font-weight:800; font-size:13px; margin-top:2px;">امرأة</div>
-              </div>
-            </div>
-          </div>
-          <button class="btn-primary" style="width:100%; padding:11px; font-size:13.5px; margin-top:4px;" onclick="handleSignup()">إنشاء الحساب والبدء</button>
-        </div>
-
-        <div id="loginForm" style="display:none;">
-          <div class="form-group">
-            <label class="form-label" for="loginIdentifier">اسم المستخدم أو البريد الإلكتروني *</label>
-            <input type="text" id="loginIdentifier" class="field-input" placeholder="أدخل اسم المستخدم الذي أنشأته" />
-          </div>
-          <div class="form-group">
-            <label class="form-label" for="loginPassword">كلمة المرور *</label>
-            <input type="password" id="loginPassword" class="field-input" placeholder="أدخل كلمة المرور" />
-          </div>
-          <button class="btn-primary" style="width:100%; padding:11px; font-size:13.5px; margin-top:4px;" onclick="handleLoginAndRestore()">دخول واسترداد البيانات</button>
-        </div>
-
-        <div class="status-msg" id="authStatus"></div>
-      </div>
-    </div>
-
-    <header class="top-bar">
-      <div class="top-row">
-        <div class="app-title">⚖️ ميزان</div>
-        <button class="user-name-pill" id="headerUserBtn" onclick="openAccountTab()">حسابي</button>
-      </div>
-      <div class="score-card">
         <div>
-          <div style="font-size:11px; opacity:0.9; margin-bottom:2px;">تقييمك اليومي النهائي</div>
-          <div class="score-main">
-            <span class="score-num" id="finalScore">0</span>
-            <span class="score-pct">%</span>
-          </div>
-        </div>
-        <div class="score-meta">
-          <div class="badge-info" id="baseBadge">الأساسي: 0 / 90%</div><br/>
-          <div class="badge-info" id="extraBadge">طاعات إضافية: +0%</div><br/>
-          <div class="badge-info" id="sinBadge">خصم الجوارح: -0%</div>
+          <h1>ميزان</h1>
+          <span>محاسبة النفس والتزكية اليومية</span>
         </div>
       </div>
-      <div class="progress-track"><div class="progress-fill" id="progressBar" style="width:0%"></div></div>
-    </header>
 
-    <main class="main-view">
-      <section class="tab-pane active" id="tab-prayers">
-        <div class="excuse-bar" id="excuseBox" style="display:none;">
-          <div>
-            <div style="font-size:13px; font-weight:800; color:#92400E;">تفعيل العذر الشرعي</div>
-            <div style="font-size:11px; color:#B45309;">يحتسب درجة الصلوات كاملة بنية الالتزام</div>
-          </div>
-          <label class="switch">
-            <input type="checkbox" id="excuseToggle" onchange="toggleExcuse()" />
-            <span class="slider"></span>
-          </label>
-        </div>
-        <div id="prayersList" style="display:flex; flex-direction:column; gap:8px;"></div>
-      </section>
-
-      <section class="tab-pane" id="tab-sunnah">
-        <div style="font-size:12.5px; font-weight:800; color:var(--muted);">الأذكار والوتر (30%)</div>
-        <div class="grid-2" id="adhkarGrid"></div>
-        <div style="font-size:12.5px; font-weight:800; color:var(--muted); margin-top:4px;">السنن الرواتب (10% — الفجر 4% والبقية 2%)</div>
-        <div class="grid-2" id="rawatibGrid"></div>
-      </section>
-
-      <section class="tab-pane" id="tab-deeds">
-        <div class="card">
-          <div style="display:flex; justify-content:space-between; align-items:center;">
-            <span style="font-size:13.5px; font-weight:800; color:var(--primary-dark);">طاعات متفرقة (+10% لكل فعل)</span>
-            <span style="font-size:11px; color:var(--muted);">تجبر النقص وتزيد الدرجة</span>
-          </div>
-          <div class="chip-wrap" id="deedsChips"></div>
-          <div class="custom-row">
-            <input type="text" id="customDeedInput" placeholder="أضف طاعة أخرى (مثلاً: عيادة مريض)..." />
-            <button onclick="addCustomDeed()">+ إضافة</button>
-          </div>
-        </div>
-
-        <div class="card">
-          <div style="font-size:13.5px; font-weight:800; color:var(--danger); margin-bottom:4px;">حفظ الجوارح والمحرمات (خصم تراكمي)</div>
-          <div class="sin-row">
-            <div>
-              <div style="font-size:13px; font-weight:800;">كبيرة / مخالفة كبرى</div>
-              <div style="font-size:11px; color:var(--muted);">خصم 15% لكل مرة</div>
-            </div>
-            <div class="counter-box">
-              <button class="cnt-btn" onclick="updateSin('major', -1)">-</button>
-              <strong id="sin-major" style="min-width:18px; text-align:center;">0</strong>
-              <button class="cnt-btn plus" onclick="updateSin('major', 1)">+</button>
-            </div>
-          </div>
-          <div class="sin-row">
-            <div>
-              <div style="font-size:13px; font-weight:800;">خطأ متوسط</div>
-              <div style="font-size:11px; color:var(--muted);">خصم 10% لكل مرة</div>
-            </div>
-            <div class="counter-box">
-              <button class="cnt-btn" onclick="updateSin('medium', -1)">-</button>
-              <strong id="sin-medium" style="min-width:18px; text-align:center;">0</strong>
-              <button class="cnt-btn plus" onclick="updateSin('medium', 1)">+</button>
-            </div>
-          </div>
-          <div class="sin-row">
-            <div>
-              <div style="font-size:13px; font-weight:800;">خطأ صغير / زلة</div>
-              <div style="font-size:11px; color:var(--muted);">خصم 5% لكل مرة</div>
-            </div>
-            <div class="counter-box">
-              <button class="cnt-btn" onclick="updateSin('minor', -1)">-</button>
-              <strong id="sin-minor" style="min-width:18px; text-align:center;">0</strong>
-              <button class="cnt-btn plus" onclick="updateSin('minor', 1)">+</button>
-            </div>
-          </div>
-        </div>
-      </section>
-
-      <section class="tab-pane" id="tab-stats">
-        <div class="seg-bar">
-          <button class="seg-btn active" onclick="setStatsRange('day', this)">اليوم</button>
-          <button class="seg-btn" onclick="setStatsRange('week', this)">الأسبوع</button>
-          <button class="seg-btn" onclick="setStatsRange('month', this)">الشهر</button>
-          <button class="seg-btn" onclick="setStatsRange('year', this)">السنة</button>
-        </div>
-        <div class="card" id="statsContent"></div>
-      </section>
-
-      <section class="tab-pane" id="tab-account">
-        <div class="card">
-          <div style="font-size:14px; font-weight:900; color:var(--primary-dark); margin-bottom:8px;">المزامنة والتحكم</div>
-
-          <div class="daily-sync-row">
-            <div>
-              <div style="font-size:13px; font-weight:800;">مزامنة تلقائية يومية</div>
-              <div id="lastSyncText" style="font-size:11px; color:var(--muted);">آخر مزامنة: لم تتم بعد</div>
-            </div>
-            <label class="switch">
-              <input type="checkbox" id="dailySyncToggle" onchange="toggleDailySync()" />
-              <span class="slider"></span>
-            </label>
-          </div>
-
-          <div style="display:flex; gap:6px; margin-bottom:8px;">
-            <button class="btn-primary" style="flex:1;" onclick="syncNow()">مزامنة الآن</button>
-            <button class="btn-secondary" style="flex:1;" onclick="switchAccountFromModal()">دخول حساب آخر</button>
-          </div>
-          <div class="status-msg" id="accStatus"></div>
-        </div>
-
-        <div class="card">
-          <div style="font-size:13.5px; font-weight:900; color:var(--primary-dark); margin-bottom:8px;">بيانات الحساب</div>
-          <div class="form-group">
-            <label class="form-label" for="accUsername">اسم المستخدم</label>
-            <input type="text" id="accUsername" class="field-input" placeholder="اسم المستخدم" />
-          </div>
-          <div class="form-group">
-            <label class="form-label" for="accEmail">البريد الإلكتروني</label>
-            <input type="email" id="accEmail" class="field-input" placeholder="example@email.com" />
-          </div>
-          <div class="form-group">
-            <label class="form-label" for="accPassword">كلمة المرور</label>
-            <input type="password" id="accPassword" class="field-input" placeholder="كلمة المرور" />
-          </div>
-          <div style="display:flex; justify-content:space-between; align-items:center;">
-            <span style="font-size:12px; font-weight:700;">الصفة: <strong id="accGenderLabel">رجل</strong></span>
-            <button class="btn-secondary" onclick="switchGenderDirect()">تبديل رجل / امرأة</button>
-          </div>
-        </div>
-
-      </section>
-    </main>
-
-    <nav class="bottom-nav">
-      <button class="nav-item active" onclick="switchTab('prayers', this)">
-        <span class="nav-icon">🕌</span><span>الصلوات</span>
-      </button>
-      <button class="nav-item" onclick="switchTab('sunnah', this)">
-        <span class="nav-icon">📿</span><span>الأذكار</span>
-      </button>
-      <button class="nav-item" onclick="switchTab('deeds', this)">
-        <span class="nav-icon">⚖️</span><span>الطاعات</span>
-      </button>
-      <button class="nav-item" onclick="switchTab('stats', this)">
-        <span class="nav-icon">📊</span><span>الإحصاءات</span>
-      </button>
-      <button class="nav-item" id="nav-account-btn" onclick="switchTab('account', this)">
-        <span class="nav-icon">👤</span><span>حسابي</span>
-      </button>
-    </nav>
-
-    <div class="overlay" id="prayerSheet" onclick="closeSheet(event)">
-      <div class="sheet" onclick="event.stopPropagation()">
-        <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:6px;">
-          <h3 id="sheetTitle" style="font-size:16px; font-weight:900;">صلاة الفجر</h3>
-          <button onclick="closeSheet()" style="border:none; background:#F1F5F9; padding:4px 10px; border-radius:8px; font-weight:800; cursor:pointer;">إغلاق</button>
-        </div>
-        <div id="sheetOptions"></div>
+      <div class="user-chip" onclick="switchTab('account')">
+        <img id="header-avatar" src="icons/avatar-man.png" alt="الصورة الشخصية" />
+        <span id="header-username">حساب محلي</span>
       </div>
     </div>
-  </div>
+  </header>
+
+  <main class="container">
+    <!-- TAB 1: DAILY MUHASABAH -->
+    <section id="view-daily" class="view active">
+      <div class="card">
+        <div class="date-bar">
+          <div>
+            <strong style="font-size:0.95rem;">سجل اليوم</strong>
+            <div id="hijri-hint" style="font-size:0.78rem; color:var(--muted);">راجِع يومك بهدوء وصدق</div>
+          </div>
+          <input type="date" id="selected-date" />
+        </div>
+
+        <div class="score-box">
+          <div class="score-ring" id="score-ring" style="--pct:0;">
+            <div class="score-ring-inner" id="score-pct">0%</div>
+          </div>
+          <div style="flex:1;">
+            <div style="display:flex; justify-content:space-between; font-size:0.85rem; font-weight:700;">
+              <span>نسبة الإنجاز اليومي</span>
+              <span id="score-points">0 / 100</span>
+            </div>
+            <div class="progress-track">
+              <div class="progress-fill" id="score-bar" style="width:0%;"></div>
+            </div>
+            <div id="score-remark" style="font-size:0.78rem; color:var(--muted); margin-top:6px;">ابدأ بتحديد ما وفّقك الله إليه اليوم</div>
+          </div>
+        </div>
+      </div>
+
+      <div id="categories-container"></div>
+
+      <div class="card">
+        <div class="card-title">خاطرة أو وقفة محاسبة (اختياري)</div>
+        <textarea id="daily-note" class="input" rows="2" placeholder="اكتب ملاحظة لنفسك أو ما تنوي تحسينه غداً..."></textarea>
+      </div>
+    </section>
+
+    <!-- TAB 2: STATS -->
+    <section id="view-stats" class="view">
+      <div class="card">
+        <div class="card-title">
+          <span>ملخص الالتزام (آخر 7 أيام)</span>
+          <span id="avg-7d" style="color:var(--primary); font-size:0.95rem;">0%</span>
+        </div>
+        <div id="stats-7d-bars"></div>
+      </div>
+
+      <div class="card">
+        <div class="card-title">الأداء حسب المجالات</div>
+        <div id="stats-cat-bars"></div>
+      </div>
+    </section>
+
+    <!-- TAB 3: ACCOUNT, THEMES & SYNC -->
+    <section id="view-account" class="view">
+      <!-- Profile Card -->
+      <div class="card" id="profile-card">
+        <div class="card-title">
+          <span>ملف المستخدم</span>
+          <span id="profile-badge" style="font-size:0.76rem; color:var(--primary); background:var(--primary-soft); padding:3px 9px; border-radius:99px;">نشط</span>
+        </div>
+
+        <div class="field">
+          <label>اختر الصورة التعبيرية</label>
+          <div class="gender-grid">
+            <div class="gender-card selected" id="gender-male" onclick="selectGender('male')">
+              <img src="icons/avatar-man.png" alt="رجل" />
+              <span>رجل</span>
+            </div>
+            <div class="gender-card" id="gender-female" onclick="selectGender('female')">
+              <img src="icons/avatar-woman.png" alt="امرأة" />
+              <span>امرأة</span>
+            </div>
+          </div>
+        </div>
+
+        <div class="field">
+          <label>اسم المستخدم (المعرّف السحابي)</label>
+          <input type="text" id="acc-username" class="input" placeholder="مثال: abdullah" />
+        </div>
+
+        <div class="field">
+          <label>رمز المرور / كلمة السر للمزامنة</label>
+          <input type="password" id="acc-password" class="input" placeholder="••••••" />
+        </div>
+
+        <button class="btn btn-primary btn-block" onclick="saveProfile()">حفظ بيانات الحساب</button>
+      </div>
+
+      <!-- Cloud Sync & Safe Account Switcher Card -->
+      <div class="card">
+        <div class="card-title">
+          <span>المزامنة السحابية</span>
+          <span id="last-sync-label" style="font-size:0.75rem; color:var(--muted);">لم تتم المزامنة بعد</span>
+        </div>
+
+        <div style="display:flex; gap:8px; flex-wrap:wrap;">
+          <button class="btn btn-primary" style="flex:1;" onclick="syncNow()">
+            <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><path d="M21 12a9 9 0 0 0-9-9 9.75 9.75 0 0 0-6.74 2.74L3 8"/><path d="M3 3v5h5"/><path d="M3 12a9 9 0 0 0 9 9 9.75 9.75 0 0 0 6.74-2.74L21 16"/><path d="M16 16h5v5"/></svg>
+            مزامنة الآن
+          </button>
+
+          <!-- Additional Account Switch Icon Button -->
+          <button class="btn btn-outline" id="btn-toggle-switch" onclick="toggleAccountSwitcher()" title="تبديل الحساب">
+            <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><path d="M16 21v-2a4 4 0 0 0-4-4H6a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/><path d="M19 8l3 3-3 3"/><path d="M22 11h-6"/></svg>
+            تبديل الحساب
+          </button>
+        </div>
+
+        <!-- Safe Non-Destructive Account Switch Panel -->
+        <div id="account-switch-panel" class="switch-panel" style="display:none;">
+          <div class="active-session-banner">
+            <span>حسابك الحالي محفوظ: <strong id="current-session-name">—</strong></span>
+            <span>آمن</span>
+          </div>
+          <p style="margin:0 0 10px; font-size:0.8rem; color:var(--muted);">
+            أدخل بيانات الحساب الآخر لاسترداده، أو اضغط «الرجوع لحسابي» لإلغاء التبديل دون فقدان أي بيانات.
+          </p>
+          <div class="field">
+            <label>اسم الحساب الآخر</label>
+            <input type="text" id="switch-username" class="input" placeholder="اكتب اسم الحساب الآخر..." />
+          </div>
+          <div class="field">
+            <label>كلمة المرور</label>
+            <input type="password" id="switch-password" class="input" placeholder="كلمة مرور الحساب الآخر..." />
+          </div>
+          <div style="display:flex; gap:8px;">
+            <button class="btn btn-primary" style="flex:1;" onclick="confirmAccountSwitch()">تأكيد التبديل والاسترداد</button>
+            <button class="btn btn-ghost" style="flex:1;" onclick="cancelAccountSwitch()">الرجوع لحسابي</button>
+          </div>
+        </div>
+
+        <div id="sync-status" class="status-msg"></div>
+      </div>
+
+      <!-- 8 App Color Themes Card -->
+      <div class="card">
+        <div class="card-title">
+          <span>مظهر وألوان التطبيق (8 سمات)</span>
+        </div>
+        <div class="theme-grid" id="theme-grid"></div>
+      </div>
+    </section>
+  </main>
+
+  <!-- Bottom Navigation -->
+  <nav class="bottom-nav">
+    <button class="nav-btn active" id="nav-daily" onclick="switchTab('daily')">
+      <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><path d="M9 11l3 3L22 4"/><path d="M21 12v7a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h11"/></svg>
+      <span>اليوم</span>
+    </button>
+    <button class="nav-btn" id="nav-stats" onclick="switchTab('stats')">
+      <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><line x1="18" y1="20" x2="18" y2="10"/><line x1="12" y1="20" x2="12" y2="4"/><line x1="6" y1="20" x2="6" y2="14"/></svg>
+      <span>الإحصاءات</span>
+    </button>
+    <button class="nav-btn" id="nav-account" onclick="switchTab('account')">
+      <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><circle cx="12" cy="8" r="4"/><path d="M20 21a8 8 0 0 0-16 0"/></svg>
+      <span>حسابي</span>
+    </button>
+  </nav>
 
   <script>
-    if ('serviceWorker' in navigator && location.protocol.startsWith('http')) {
-      window.addEventListener('load', () => navigator.serviceWorker.register('./sw.js').catch(() => {}));
-    }
-
-    const PRAYERS = [
-      { id: 'fajr', name: 'صلاة الفجر' },
-      { id: 'dhuhr', name: 'صلاة الظهر' },
-      { id: 'asr', name: 'صلاة العصر' },
-      { id: 'maghrib', name: 'صلاة المغرب' },
-      { id: 'isha', name: 'صلاة العشاء' }
-    ];
-
-    const MALE_OPTS = [
-      { label: 'إدراك تكبيرة الإحرام', factor: 1.0, pct: '10%' },
-      { label: 'إدراك الركعة الأولى', factor: 0.9, pct: '9%' },
-      { label: 'إدراك الجماعة', factor: 0.75, pct: '7.5%' },
-      { label: 'منفرداً في المسجد أو جماعة ثانية', factor: 0.45, pct: '4.5%' },
-      { label: 'أداء الصلاة في البيت', factor: 0.25, pct: '2.5%' },
-      { label: 'فوات الصلاة', factor: 0.0, pct: '0%' }
-    ];
-
-    const FEMALE_OPTS = [
-      { label: 'أداء الصلاة في أول وقتها', factor: 1.0, pct: '10%' },
-      { label: 'أداء الصلاة في وقتها', factor: 0.8, pct: '8%' },
-      { label: 'تأخير الصلاة إلى آخر وقتها', factor: 0.5, pct: '5%' },
-      { label: 'فوات الصلاة أو قضائها بعد خروج الوقت', factor: 0.0, pct: '0%' }
-    ];
-
-    const ADHKAR_ITEMS = [
-      { id: 'morning', label: 'أذكار الصباح', weight: 10 },
-      { id: 'evening', label: 'أذكار المساء', weight: 10 },
-      { id: 'witr', label: 'صلاة الوتر', weight: 10 }
-    ];
-
-    const RAWATIB_ITEMS = [
-      { id: 'r_fajr', label: 'سنة الفجر', weight: 4 },
-      { id: 'r_dhuhr', label: 'سنن الظهر (قبلية/بعدية)', weight: 2 },
-      { id: 'r_maghrib', label: 'سنة المغرب', weight: 2 },
-      { id: 'r_isha', label: 'سنة العشاء', weight: 2 }
-    ];
-
-    const DEFAULT_DEEDS = ['صلاة الضحى', 'صدقة اليوم', 'صيام نافلة', 'ورد القرآن', 'صلة رحم', 'بر الوالدين'];
-
-    function getLocalDateKey(dateObj = new Date()) {
-      const y = dateObj.getFullYear();
-      const m = String(dateObj.getMonth() + 1).padStart(2, '0');
-      const d = String(dateObj.getDate()).padStart(2, '0');
-      return `${y}-${m}-${d}`;
-    }
-
+    // Pre-configured Cloud Connection (with proper headers for Supabase REST API)
     const DEFAULT_CLOUD_CONFIG = {
-      url: 'https://nkxyajlejxobdgcvdfih.supabase.co',
-      key: 'sb_publishable_k8brVM_uVzfcAIStKBjcig_Z8NGLO-o'
+      url: "https://nkxyajlejxobdgcvdfih.supabase.co",
+      key: "sb_publishable_k8brVM_uVzfcAIStKBjcig_Z8NGLO-o",
+      table: "muhasabah_users"
     };
 
-    const todayKey = getLocalDateKey();
-    let store = {};
-    try { store = JSON.parse(localStorage.getItem('mizan_v8') || '{}'); } catch (e) { store = {}; }
-    
-    if (!store.days) store.days = {};
-    if (!store.days[todayKey]) {
-      store.days[todayKey] = {
-        prayers: {}, excuse: false, adhkar: {}, rawatib: {}, deeds: [], customDeeds: [], sins: { major: 0, medium: 0, minor: 0 }
+    const THEMES = [
+      { id: "emerald", name: "زمردي هادئ", color: "#0F766E" },
+      { id: "sapphire", name: "أزرق ليلي", color: "#1E40AF" },
+      { id: "olive", name: "زيتوني دافئ", color: "#3F6212" },
+      { id: "burgundy", name: "عنّابي وقور", color: "#881337" },
+      { id: "violet", name: "بنفسجي هادئ", color: "#5B21B6" },
+      { id: "sand", name: "رملي ذهبي", color: "#78350F" },
+      { id: "dark-navy", name: "داكن كحلي", color: "#0F172A" },
+      { id: "dark-charcoal", name: "فحمي دافئ", color: "#18181B" }
+    ];
+
+    const CATEGORIES = [
+      {
+        id: "faraid",
+        title: "الصلوات المكتوبة",
+        items: [
+          { id: "fajr", label: "صلاة الفجر في وقتها", weight: 12 },
+          { id: "dhuhr", label: "صلاة الظهر", weight: 10 },
+          { id: "asr", label: "صلاة العصر", weight: 10 },
+          { id: "maghrib", label: "صلاة المغرب", weight: 10 },
+          { id: "isha", label: "صلاة العشاء", weight: 10 }
+        ]
+      },
+      {
+        id: "nawafil",
+        title: "القرآن والسنن والأذكار",
+        items: [
+          { id: "quran", label: "ورد القرآن الكريم اليومي", weight: 12 },
+          { id: "adhkar_am_pm", label: "أذكار الصباح والمساء", weight: 8 },
+          { id: "sunnah", label: "السنن الرواتب والضحى والوتر", weight: 8 }
+        ]
+      },
+      {
+        id: "akhlaq",
+        title: "التزكية وحفظ الجوارح",
+        items: [
+          { id: "tongue", label: "حفظ اللسان عن الغيبة واللغو", weight: 8 },
+          { id: "birr", label: "بر الوالدين وصلة الرحم / الإحسان", weight: 6 },
+          { id: "sadaqah", label: "صدقة أو نفع متعدٍّ للغير", weight: 6 }
+        ]
+      }
+    ];
+
+    const STORAGE_KEY = "mizan_app_state_v12";
+    let state = loadState();
+
+    function loadState() {
+      try {
+        const raw = localStorage.getItem(STORAGE_KEY);
+        if (raw) return JSON.parse(raw);
+      } catch (e) {}
+      return {
+        theme: "emerald",
+        profile: { username: "", password: "", gender: "male", lastSync: "" },
+        records: {},
+        notes: {}
       };
     }
 
-    let regGender = store.gender || 'male';
-    let activePrayerId = null;
-    let statsRange = 'day';
-
-    async function hashPassword(pw) {
-      const enc = new TextEncoder().encode(pw);
-      const buf = await crypto.subtle.digest('SHA-256', enc);
-      return Array.from(new Uint8Array(buf)).map(b => b.toString(16).padStart(2, '0')).join('');
+    function saveState() {
+      localStorage.setItem(STORAGE_KEY, JSON.stringify(state));
     }
 
-    function save() {
-      try { localStorage.setItem('mizan_v8', JSON.stringify(store)); } catch (e) {}
-      renderAll();
+    // Apply Theme
+    function applyTheme(themeId) {
+      state.theme = themeId;
+      document.documentElement.setAttribute("data-theme", themeId);
+      const found = THEMES.find(t => t.id === themeId) || THEMES[0];
+      document.getElementById("meta-theme-color").setAttribute("content", found.color);
+      saveState();
+      renderThemes();
     }
 
-    function showAuthStatus(msg, isError = false) {
-      const el = document.getElementById('authStatus');
-      el.style.display = 'block';
-      el.style.background = isError ? '#FEE2E2' : '#CCFBF1';
-      el.style.color = isError ? '#991B1B' : '#115E59';
-      el.textContent = msg;
+    function renderThemes() {
+      const grid = document.getElementById("theme-grid");
+      grid.innerHTML = THEMES.map(t => `
+        <div class="theme-swatch ${state.theme === t.id ? 'active' : ''}" onclick="applyTheme('${t.id}')">
+          <div class="swatch-dot" style="background:${t.color};"></div>
+          <div>${t.name}</div>
+        </div>
+      `).join("");
     }
 
-    function showAccStatus(msg, isError = false) {
-      const el = document.getElementById('accStatus');
-      el.style.display = 'block';
-      el.style.background = isError ? '#FEE2E2' : '#CCFBF1';
-      el.style.color = isError ? '#991B1B' : '#115E59';
-      el.textContent = msg;
+    // Gender & Profile
+    function selectGender(g) {
+      state.profile.gender = g;
+      document.getElementById("gender-male").classList.toggle("selected", g === "male");
+      document.getElementById("gender-female").classList.toggle("selected", g === "female");
+      updateHeaderProfile();
+      saveState();
     }
 
-    function switchAuthMode(mode) {
-      document.getElementById('authStatus').style.display = 'none';
-      const isSignup = mode === 'signup';
-      document.getElementById('authTabSignup').classList.toggle('active', isSignup);
-      document.getElementById('authTabLogin').classList.toggle('active', !isSignup);
-      document.getElementById('signupForm').style.display = isSignup ? 'block' : 'none';
-      document.getElementById('loginForm').style.display = isSignup ? 'none' : 'block';
+    function updateHeaderProfile() {
+      const avatar = state.profile.gender === "female" ? "icons/avatar-woman.png" : "icons/avatar-man.png";
+      document.getElementById("header-avatar").src = avatar;
+      document.getElementById("header-username").textContent = state.profile.username || "حساب محلي";
+      document.getElementById("last-sync-label").textContent = state.profile.lastSync
+        ? "آخر مزامنة: " + state.profile.lastSync
+        : "لم تتم المزامنة بعد";
     }
 
-    function switchAccountFromModal() {
-      document.getElementById('authStatus').style.display = 'none';
-      switchAuthMode('login');
-      document.getElementById('authModal').classList.add('show');
+    function saveProfile() {
+      const u = document.getElementById("acc-username").value.trim();
+      const p = document.getElementById("acc-password").value.trim();
+      state.profile.username = u;
+      state.profile.password = p;
+      saveState();
+      updateHeaderProfile();
+      showSyncStatus("تم حفظ بيانات الحساب بنجاح.", "ok");
     }
 
-    function pickGender(g) {
-      regGender = g;
-      document.getElementById('choice-male').classList.toggle('selected', g === 'male');
-      document.getElementById('choice-female').classList.toggle('selected', g === 'female');
-    }
-
-    async function handleSignup() {
-      const username = document.getElementById('regUsername').value.trim();
-      const password = document.getElementById('regPassword').value;
-      const email = document.getElementById('regEmail').value.trim();
-
-      if (!username) return showAuthStatus('يرجى إدخال اسم المستخدم.', true);
-      if (!password || password.length < 4) return showAuthStatus('يرجى اختيار كلمة مرور (4 أحرف أو أكثر).', true);
-
-      store.username = username;
-      store.email = email;
-      store.passwordHash = await hashPassword(password);
-      store.gender = regGender || 'male';
-      store.authenticated = true;
-
-      if (!store.days || typeof store.days !== 'object') store.days = {};
-      if (!store.days[todayKey]) {
-        store.days[todayKey] = {
-          prayers: {}, excuse: false, adhkar: {}, rawatib: {}, deeds: [], customDeeds: [], sins: { major: 0, medium: 0, minor: 0 }
-        };
-      }
-
-      document.getElementById('authModal').classList.remove('show');
-      save();
-      if (store.dailySync && store.cloudUrl && store.cloudKey && navigator.onLine) {
-        await pushAccountToCloud(false);
+    // Safe Account Switcher (Preserves active session until confirmed)
+    function toggleAccountSwitcher() {
+      const panel = document.getElementById("account-switch-panel");
+      const isHidden = panel.style.display === "none";
+      if (isHidden) {
+        document.getElementById("current-session-name").textContent = state.profile.username || "الحساب المحلي الحالي";
+        document.getElementById("switch-username").value = "";
+        document.getElementById("switch-password").value = "";
+        panel.style.display = "block";
+      } else {
+        cancelAccountSwitch();
       }
     }
 
-    async function handleLoginAndRestore() {
-      const identifier = document.getElementById('loginIdentifier').value.trim().toLowerCase();
-      const password = document.getElementById('loginPassword').value;
+    function cancelAccountSwitch() {
+      // Returns cleanly to current account without clearing anything
+      document.getElementById("switch-username").value = "";
+      document.getElementById("switch-password").value = "";
+      document.getElementById("account-switch-panel").style.display = "none";
+      showSyncStatus("تم الرجوع إلى حسابك الحالي دون أي تغيير.", "info");
+    }
 
-      if (!identifier) return showAuthStatus('أدخل اسم المستخدم أو البريد الإلكتروني.', true);
-      if (!password) return showAuthStatus('أدخل كلمة المرور.', true);
-
-      const pwHash = await hashPassword(password);
-      const url = (DEFAULT_CLOUD_CONFIG.url || '').trim().replace(/\/+$/, '');
-      const key = (DEFAULT_CLOUD_CONFIG.key || '').trim();
-
-      if (url && key && navigator.onLine) {
-        try {
-          const query = encodeURIComponent(identifier);
-          const res = await fetch(`${url}/rest/v1/muhasabah_users?or=(username_key.eq.${query},email_key.eq.${query})&select=*`, {
-            headers: { 'apikey': key, 'Authorization': `Bearer ${key}` }
-          });
-          if (!res.ok) {
-            return showAuthStatus(`تعذر الاتصال بقاعدة البيانات (${res.status}).`, true);
-          }
-          const rows = await res.json();
-          if (!Array.isArray(rows) || !rows.length) {
-            return showAuthStatus('لم يتم العثور على حساب بهذا الاسم أو البريد.', true);
-          }
-          const accountRow = rows[0];
-          if (accountRow.password_hash !== pwHash) {
-            return showAuthStatus('كلمة المرور غير صحيحة.', true);
-          }
-
-          const remotePayload = accountRow.payload || {};
-          store = {
-            ...remotePayload,
-            username: accountRow.username || remotePayload.username || identifier,
-            email: accountRow.email || remotePayload.email || '',
-            passwordHash: accountRow.password_hash,
-            gender: accountRow.gender || remotePayload.gender || 'male',
-            cloudUrl: url,
-            cloudKey: key,
-            authenticated: true
-          };
-          if (!store.days || typeof store.days !== 'object') store.days = {};
-          if (!store.days[todayKey]) {
-            store.days[todayKey] = {
-              prayers: {}, excuse: false, adhkar: {}, rawatib: {}, deeds: [], customDeeds: [], sins: { major: 0, medium: 0, minor: 0 }
-            };
-          }
-          document.getElementById('authModal').classList.remove('show');
-          save();
-          showAccStatus('تم تسجيل الدخول واسترداد بيانات حسابك كاملة.');
-          return;
-        } catch (e) {
-          return showAuthStatus('حدث خطأ أثناء استرداد الحساب من الإنترنت.', true);
-        }
-      }
-
-      if (store.passwordHash && store.passwordHash === pwHash &&
-          ((store.username && store.username.toLowerCase() === identifier) ||
-           (store.email && store.email.toLowerCase() === identifier))) {
-        store.authenticated = true;
-        document.getElementById('authModal').classList.remove('show');
-        save();
+    async function confirmAccountSwitch() {
+      const newUser = document.getElementById("switch-username").value.trim();
+      const newPass = document.getElementById("switch-password").value.trim();
+      if (!newUser || !newPass) {
+        showSyncStatus("اكتب اسم الحساب الآخر وكلمة المرور، أو اضغط «الرجوع لحسابي».", "err");
         return;
       }
-
-      showAuthStatus('تعذر التحقق: تأكد من بيانات الدخول أو إعدادات الربط السحابي.', true);
-    }
-
-    function toggleDailySync() {
-      store.dailySync = document.getElementById('dailySyncToggle').checked;
-      save();
-      if (store.dailySync) {
-        runDailyAutoSyncIfNeeded();
-      } else {
-        showAccStatus('تم إيقاف المزامنة التلقائية اليومية؛ يمكنك المزامنة يدوياً عبر "مزامنة الآن".');
-      }
-    }
-
-    async function pushAccountToCloud(notify = true) {
-      const url = (DEFAULT_CLOUD_CONFIG.url || '').trim().replace(/\/+$/, '');
-      const key = (DEFAULT_CLOUD_CONFIG.key || '').trim();
-      store.cloudUrl = url;
-      store.cloudKey = key;
-
-      if (!store.username) {
-        if (notify) showAccStatus('أدخل اسم المستخدم أولاً.', true);
-        return false;
-      }
-      if (!url || !key) {
-        if (notify) showAccStatus('أدخل رابط Supabase ومفتاح Anon Key أولاً.', true);
-        return false;
-      }
-      if (!navigator.onLine) {
-        if (notify) showAccStatus('لا يوجد اتصال بالإنترنت حالياً؛ التعديلات محفوظة محلياً.', true);
-        return false;
-      }
-
-      const usernameKey = store.username.trim().toLowerCase();
-      const emailKey = (store.email || '').trim().toLowerCase();
-      const nowIso = new Date().toISOString();
-
-      try {
-        const res = await fetch(`${url}/rest/v1/muhasabah_users`, {
-          method: 'POST',
-          headers: {
-            'Content-Type': 'application/json',
-            'apikey': key,
-            'Authorization': `Bearer ${key}`,
-            'Prefer': 'resolution=merge-duplicates'
-          },
-          body: JSON.stringify({
-            username_key: usernameKey,
-            username: store.username.trim(),
-            email_key: emailKey || null,
-            email: (store.email || '').trim(),
-            password_hash: store.passwordHash || '',
-            gender: store.gender || 'male',
-            payload: store,
-            updated_at: nowIso
-          })
-        });
-        if (!res.ok) {
-          if (notify) showAccStatus(`تعذر المزامنة (${res.status}): تحقق من جدول muhasabah_users.`, true);
-          return false;
+      // Attempt cloud fetch before overwriting active session
+      const fetched = await fetchCloudAccount(newUser, newPass);
+      if (fetched && fetched.ok) {
+        state.profile.username = newUser;
+        state.profile.password = newPass;
+        if (fetched.payload) {
+          state.records = fetched.payload.records || {};
+          state.notes = fetched.payload.notes || {};
+          if (fetched.payload.gender) state.profile.gender = fetched.payload.gender;
         }
-        store.lastSyncAt = nowIso;
-        store.lastDailySyncDay = todayKey;
-        try { localStorage.setItem('mizan_v8', JSON.stringify(store)); } catch (e) {}
-        renderAll();
-        if (notify) showAccStatus('تمت مزامنة حسابك ورفع سجلاتك بنجاح.');
-        return true;
-      } catch (e) {
-        if (notify) showAccStatus('تعذر الاتصال بالخادم السحابي.', true);
-        return false;
+        state.profile.lastSync = new Date().toLocaleTimeString("ar-SA", { hour: "2-digit", minute: "2-digit" });
+        saveState();
+        hydrateProfileInputs();
+        renderDaily();
+        renderStats();
+        document.getElementById("account-switch-panel").style.display = "none";
+        showSyncStatus("تم تبديل الحساب واسترداد البيانات بنجاح.", "ok");
+      } else if (fetched && fetched.notConfigured) {
+        // Offline / local fallback switch only when explicitly submitted
+        state.profile.username = newUser;
+        state.profile.password = newPass;
+        saveState();
+        hydrateProfileInputs();
+        document.getElementById("account-switch-panel").style.display = "none";
+        showSyncStatus("تم التبديل محلياً (اضبط رابط مشروع Supabase لإتمام الاسترداد السحابي).", "info");
+      } else {
+        showSyncStatus(fetched?.error || "تعذر التحقق من الحساب الآخر؛ بقي حسابك الحالي نشطاً.", "err");
+      }
+    }
+
+    // Supabase REST Sync
+    function getSupabaseHeaders() {
+      return {
+        "Content-Type": "application/json",
+        "apikey": DEFAULT_CLOUD_CONFIG.key,
+        "Authorization": "Bearer " + DEFAULT_CLOUD_CONFIG.key,
+        "Prefer": "resolution=merge-duplicates,return=representation"
+      };
+    }
+
+    async function fetchCloudAccount(username, password) {
+      if (DEFAULT_CLOUD_CONFIG.url.includes("YOUR_PROJECT_ID")) {
+        return { ok: false, notConfigured: true };
+      }
+      try {
+        const endpoint = `${DEFAULT_CLOUD_CONFIG.url}/rest/v1/${DEFAULT_CLOUD_CONFIG.table}?username=eq.${encodeURIComponent(username)}&select=*`;
+        const res = await fetch(endpoint, { headers: getSupabaseHeaders() });
+        if (!res.ok) {
+          return { ok: false, error: `خطأ اتصال (${res.status}): تأكد من مفتاح API وصلاحيات الجدول.` };
+        }
+        const rows = await res.json();
+        if (!rows || rows.length === 0) {
+          return { ok: false, error: "لم يتم العثور على هذا الحساب في السحابة." };
+        }
+        const row = rows[0];
+        if (row.password && row.password !== password) {
+          return { ok: false, error: "كلمة المرور غير صحيحة لهذا الحساب." };
+        }
+        return { ok: true, payload: row.data || {} };
+      } catch (err) {
+        return { ok: false, error: "تعذر الوصول إلى الخادم، تحقق من اتصال الإنترنت." };
       }
     }
 
     async function syncNow() {
-      const u = document.getElementById('accUsername').value.trim();
-      const em = document.getElementById('accEmail').value.trim();
-      const pw = document.getElementById('accPassword').value;
-      if (u) store.username = u;
-      store.email = em;
-      if (pw) store.passwordHash = await hashPassword(pw);
-      save();
-      await pushAccountToCloud(true);
-    }
-
-    async function runDailyAutoSyncIfNeeded() {
-      if (!store.dailySync || !store.authenticated || !store.username) return;
-      if (store.lastDailySyncDay === todayKey) return;
-      if (!store.cloudUrl || !store.cloudKey || !navigator.onLine) return;
-      const ok = await pushAccountToCloud(false);
-      if (ok) {
-        showAccStatus('تمت المزامنة التلقائية اليومية بنجاح.');
+      const u = state.profile.username;
+      const p = state.profile.password;
+      if (!u || !p) {
+        showSyncStatus("أدخل اسم المستخدم وكلمة المرور أولاً ثم اضغط حفظ.", "err");
+        return;
       }
-    }
-
-    function saveCloudConfigOnly() {
-      store.cloudUrl = document.getElementById('cloudUrl').value.trim().replace(/\/+$/, '');
-      store.cloudKey = document.getElementById('cloudKey').value.trim();
-      save();
-      showAccStatus('تم حفظ إعدادات الخادم السحابي.');
-    }
-
-    function openAccountTab() {
-      switchTab('account', document.getElementById('nav-account-btn'));
-    }
-
-    function switchGenderDirect() {
-      store.gender = store.gender === 'female' ? 'male' : 'female';
-      save();
-    }
-
-    function toggleExcuse() {
-      store.days[todayKey].excuse = document.getElementById('excuseToggle').checked;
-      save();
-    }
-
-    function openPrayerSheet(pid) {
-      const day = store.days[todayKey];
-      if (store.gender === 'female' && day.excuse) return;
-      activePrayerId = pid;
-      const p = PRAYERS.find(x => x.id === pid);
-      document.getElementById('sheetTitle').textContent = p.name;
-      const opts = store.gender === 'female' ? FEMALE_OPTS : MALE_OPTS;
-      const current = day.prayers[pid];
-      document.getElementById('sheetOptions').innerHTML = opts.map((o, idx) => `
-        <button class="opt-btn ${current === idx ? 'selected' : ''}" onclick="choosePrayerOpt(${idx})">
-          <span>${o.label}</span>
-          <span style="color:var(--primary-dark);">${o.pct}</span>
-        </button>
-      `).join('');
-      document.getElementById('prayerSheet').classList.add('show');
-    }
-
-    function choosePrayerOpt(idx) {
-      store.days[todayKey].prayers[activePrayerId] = idx;
-      closeSheet();
-      save();
-    }
-
-    function closeSheet() {
-      document.getElementById('prayerSheet').classList.remove('show');
-    }
-
-    function toggleBool(group, id) {
-      const day = store.days[todayKey];
-      day[group][id] = !day[group][id];
-      save();
-    }
-
-    function toggleDeed(name) {
-      const day = store.days[todayKey];
-      const idx = day.deeds.indexOf(name);
-      if (idx >= 0) day.deeds.splice(idx, 1);
-      else day.deeds.push(name);
-      save();
-    }
-
-    function addCustomDeed() {
-      const inp = document.getElementById('customDeedInput');
-      const val = inp.value.trim();
-      if (!val) return;
-      const day = store.days[todayKey];
-      if (!day.customDeeds.includes(val)) day.customDeeds.push(val);
-      if (!day.deeds.includes(val)) day.deeds.push(val);
-      inp.value = '';
-      save();
-    }
-
-    function updateSin(type, delta) {
-      const day = store.days[todayKey];
-      day.sins[type] = Math.max(0, (day.sins[type] || 0) + delta);
-      save();
-    }
-
-    function calcDayScore(day) {
-      if (!day) return { base: 0, extra: 0, penalty: 0, finalScore: 0 };
-      const opts = store.gender === 'female' ? FEMALE_OPTS : MALE_OPTS;
-      let prayerTotal = 0;
-      if (store.gender === 'female' && day.excuse) {
-        prayerTotal = 50;
-      } else {
-        PRAYERS.forEach(p => {
-          const idx = day.prayers?.[p.id];
-          if (idx !== undefined && opts[idx]) prayerTotal += opts[idx].factor * 10;
+      if (DEFAULT_CLOUD_CONFIG.url.includes("YOUR_PROJECT_ID")) {
+        showSyncStatus("أضف رابط مشروع Supabase في DEFAULT_CLOUD_CONFIG لتفعيل الرفع السحابي.", "info");
+        return;
+      }
+      showSyncStatus("جارٍ المزامنة...", "info");
+      try {
+        const endpoint = `${DEFAULT_CLOUD_CONFIG.url}/rest/v1/${DEFAULT_CLOUD_CONFIG.table}`;
+        const body = {
+          username: u,
+          password: p,
+          data: {
+            gender: state.profile.gender,
+            records: state.records,
+            notes: state.notes
+          },
+          updated_at: new Date().toISOString()
+        };
+        const res = await fetch(endpoint, {
+          method: "POST",
+          headers: getSupabaseHeaders(),
+          body: JSON.stringify(body)
         });
-      }
-      let adhkarTotal = 0;
-      ADHKAR_ITEMS.forEach(a => { if (day.adhkar?.[a.id]) adhkarTotal += a.weight; });
-      let rawatibTotal = 0;
-      RAWATIB_ITEMS.forEach(r => { if (day.rawatib?.[r.id]) rawatibTotal += r.weight; });
-
-      const base = +(prayerTotal + adhkarTotal + rawatibTotal).toFixed(1);
-      const extra = (day.deeds ? day.deeds.length : 0) * 10;
-      const penalty = ((day.sins?.major || 0) * 15) + ((day.sins?.medium || 0) * 10) + ((day.sins?.minor || 0) * 5);
-      const finalScore = Math.min(100, Math.max(0, +(base + extra - penalty).toFixed(1)));
-      return { base, extra, penalty, finalScore };
-    }
-
-    function avgForDateKeys(keys) {
-      if (!keys.length) return 0;
-      const sum = keys.reduce((acc, k) => acc + (store.days[k] ? calcDayScore(store.days[k]).finalScore : 0), 0);
-      return +(sum / keys.length).toFixed(1);
-    }
-
-    function switchTab(tab, btn) {
-      document.querySelectorAll('.tab-pane').forEach(el => el.classList.remove('active'));
-      document.getElementById('tab-' + tab).classList.add('active');
-      document.querySelectorAll('.nav-item').forEach(el => el.classList.remove('active'));
-      btn.classList.add('active');
-      if (tab === 'stats') renderStats();
-    }
-
-    function setStatsRange(range, btn) {
-      statsRange = range;
-      document.querySelectorAll('.seg-btn').forEach(b => b.classList.remove('active'));
-      btn.classList.add('active');
-      renderStats();
-    }
-
-    function renderStats() {
-      const box = document.getElementById('statsContent');
-      const now = new Date();
-      const recordedDaysCount = Object.keys(store.days || {}).length;
-
-      if (statsRange === 'day') {
-        const s = calcDayScore(store.days[todayKey]);
-        box.innerHTML = `
-          <div style="font-size:14px; font-weight:900; margin-bottom:8px;">إحصاءات اليوم (${todayKey})</div>
-          <div style="font-size:13px; line-height:1.9;">
-            • الرصيد الأساسي: <strong>${s.base}%</strong> من 90%<br/>
-            • الطاعات المتفرقة الإضافية: <strong style="color:var(--primary);">+${s.extra}%</strong><br/>
-            • خصم الجوارح والمحرمات: <strong style="color:var(--danger);">-${s.penalty}%</strong><br/>
-            • النتيجة النهائية لليوم: <strong style="font-size:16px; color:var(--primary-dark);">${s.finalScore}%</strong>
-          </div>
-        `;
-      } else if (statsRange === 'week') {
-        const curKeys = [], prevKeys = [];
-        for (let i = 6; i >= 0; i--) {
-          const dCur = new Date(now); dCur.setDate(now.getDate() - i);
-          curKeys.push(getLocalDateKey(dCur));
-          const dPrev = new Date(now); dPrev.setDate(now.getDate() - i - 7);
-          prevKeys.push(getLocalDateKey(dPrev));
+        if (!res.ok) {
+          showSyncStatus(`فشلت المزامنة (${res.status}): تحقق من مفتاح API وصلاحيات RLS.`, "err");
+          return;
         }
-        const vals = curKeys.map(k => store.days[k] ? calcDayScore(store.days[k]).finalScore : 0);
-        const curAvg = avgForDateKeys(curKeys);
-        const prevAvg = avgForDateKeys(prevKeys);
-        const diff = +(curAvg - prevAvg).toFixed(1);
-        box.innerHTML = `
-          <div style="display:flex; justify-content:space-between; align-items:center;">
-            <span style="font-size:13.5px; font-weight:900;">آخر 7 أيام (المتوسط ${curAvg}%)</span>
-            <span style="font-size:11px; background:#F1F5F9; padding:3px 8px; border-radius:8px; font-weight:800;">الأسبوع السابق: ${prevAvg}% (${diff >= 0 ? '+' : ''}${diff}%)</span>
-          </div>
-          <div class="chart-bars">
-            ${vals.map((v,i)=>`<div class="bar-col"><span class="bar-val">${v}%</span><div class="bar-fill" style="height:${v}%"></div><span class="bar-lbl">${curKeys[i].slice(5)}</span></div>`).join('')}
-          </div>
-        `;
-      } else if (statsRange === 'month') {
-        const y = now.getFullYear(), m = now.getMonth();
-        const weekAvgs = [0, 1, 2, 3].map(wIdx => {
-          const keys = [];
-          for (let dayNum = wIdx * 7 + 1; dayNum <= Math.min(31, (wIdx + 1) * 7); dayNum++) {
-            const candidate = new Date(y, m, dayNum);
-            if (candidate.getMonth() === m) keys.push(getLocalDateKey(candidate));
-          }
-          return avgForDateKeys(keys);
-        });
-        const prevMDate = new Date(y, m - 1, 1);
-        const prevMKeys = Object.keys(store.days).filter(k => k.startsWith(`${prevMDate.getFullYear()}-${String(prevMDate.getMonth()+1).padStart(2,'0')}`));
-        const curMKeys = Object.keys(store.days).filter(k => k.startsWith(`${y}-${String(m+1).padStart(2,'0')}`));
-        const curMAvg = avgForDateKeys(curMKeys);
-        const prevMAvg = avgForDateKeys(prevMKeys);
-        box.innerHTML = `
-          <div style="display:flex; justify-content:space-between; align-items:center;">
-            <span style="font-size:13.5px; font-weight:900;">مقارنة أسابيع الشهر الحالي</span>
-            <span style="font-size:11px; background:#F1F5F9; padding:3px 8px; border-radius:8px; font-weight:800;">الشهر السابق: ${prevMAvg}%</span>
-          </div>
-          <div class="chart-bars">
-            ${weekAvgs.map((v,i)=>`<div class="bar-col"><span class="bar-val">${v}%</span><div class="bar-fill" style="height:${v}%"></div><span class="bar-lbl">أسبوع ${i+1}</span></div>`).join('')}
-          </div>
-          <div style="font-size:12px; color:var(--muted); margin-top:8px;">متوسط الشهر الحالي: <strong>${curMAvg}%</strong> | متوسط الشهر السابق: <strong>${prevMAvg}%</strong></div>
-        `;
-      } else {
-        const y = now.getFullYear();
-        const mAvgs = Array.from({ length: 12 }, (_, idx) => {
-          const prefix = `${y}-${String(idx + 1).padStart(2, '0')}`;
-          const keys = Object.keys(store.days).filter(k => k.startsWith(prefix));
-          return avgForDateKeys(keys);
-        });
-        const prevYearKeys = Object.keys(store.days).filter(k => k.startsWith(`${y - 1}-`));
-        const curYearKeys = Object.keys(store.days).filter(k => k.startsWith(`${y}-`));
-        const curYAvg = avgForDateKeys(curYearKeys);
-        const prevYAvg = avgForDateKeys(prevYearKeys);
-        box.innerHTML = `
-          <div style="display:flex; justify-content:space-between; align-items:center;">
-            <span style="font-size:13.5px; font-weight:900;">أشهر السنة (${y})</span>
-            <span style="font-size:11px; background:#F1F5F9; padding:3px 8px; border-radius:8px; font-weight:800;">السنة الماضية (${y-1}): ${prevYAvg}%</span>
-          </div>
-          <div class="chart-bars">
-            ${mAvgs.map((v,i)=>`<div class="bar-col"><span class="bar-val" style="font-size:9px;">${v}</span><div class="bar-fill" style="height:${v}%"></div><span class="bar-lbl">${i+1}</span></div>`).join('')}
-          </div>
-          <div style="font-size:12px; color:var(--muted); margin-top:8px;">متوسط سنة ${y}: <strong>${curYAvg}%</strong> | متوسط سنة ${y - 1}: <strong>${prevYAvg}%</strong> (الأيام المسجلة: ${recordedDaysCount})</div>
-        `;
+        state.profile.lastSync = new Date().toLocaleTimeString("ar-SA", { hour: "2-digit", minute: "2-digit" });
+        saveState();
+        updateHeaderProfile();
+        showSyncStatus("تمت المزامنة وحفظ بياناتك في السحابة بنجاح.", "ok");
+      } catch (e) {
+        showSyncStatus("حدث خطأ أثناء الاتصال بالسحابة.", "err");
       }
     }
 
-    function renderAll() {
-      const modal = document.getElementById('authModal');
-      if (store.authenticated && store.username) {
-        modal.classList.remove('show');
-      } else {
-        modal.classList.add('show');
-        pickGender(regGender);
-      }
+    function showSyncStatus(msg, type) {
+      const el = document.getElementById("sync-status");
+      el.textContent = msg;
+      el.className = "status-msg show status-" + type;
+    }
 
-      const displayName = store.username || 'حسابي';
-      document.getElementById('headerUserBtn').textContent = `${displayName} ▾`;
+    // Daily Checklist Rendering
+    function todayStr() {
+      const d = new Date();
+      return d.toISOString().split("T")[0];
+    }
 
-      const isFemale = store.gender === 'female';
-      document.getElementById('excuseBox').style.display = isFemale ? 'flex' : 'none';
-      document.getElementById('accGenderLabel').textContent = isFemale ? 'امرأة' : 'رجل';
+    function getActiveDate() {
+      return document.getElementById("selected-date").value || todayStr();
+    }
 
-      const dailyToggle = document.getElementById('dailySyncToggle');
-      if (dailyToggle) dailyToggle.checked = !!store.dailySync;
+    function toggleTask(taskId) {
+      const date = getActiveDate();
+      if (!state.records[date]) state.records[date] = {};
+      state.records[date][taskId] = !state.records[date][taskId];
+      saveState();
+      renderDaily();
+    }
 
-      const lastSyncEl = document.getElementById('lastSyncText');
-      if (lastSyncEl) {
-        if (store.lastSyncAt) {
-          const dt = new Date(store.lastSyncAt);
-          lastSyncEl.textContent = `آخر مزامنة: ${dt.toLocaleString('ar-SA')}`;
-        } else {
-          lastSyncEl.textContent = 'آخر مزامنة: لم تتم بعد';
-        }
-      }
-
-      const syncFields = ['accUsername', 'accEmail'];
-      const storeMap = {
-        accUsername: store.username || '',
-        accEmail: store.email || '',
-        cloudUrl: store.cloudUrl || DEFAULT_CLOUD_CONFIG.url || '',
-        cloudKey: store.cloudKey || DEFAULT_CLOUD_CONFIG.key || ''
-      };
-      syncFields.forEach(id => {
-        const el = document.getElementById(id);
-        if (el && document.activeElement !== el) el.value = storeMap[id];
+    function calcDayScore(date) {
+      const rec = state.records[date] || {};
+      let earned = 0, total = 0;
+      CATEGORIES.forEach(cat => {
+        cat.items.forEach(it => {
+          total += it.weight;
+          if (rec[it.id]) earned += it.weight;
+        });
       });
-
-      const day = store.days[todayKey];
-      document.getElementById('excuseToggle').checked = !!day.excuse;
-
-      const s = calcDayScore(day);
-      document.getElementById('finalScore').textContent = s.finalScore;
-      document.getElementById('baseBadge').textContent = `الأساسي: ${s.base} / 90%`;
-      document.getElementById('extraBadge').textContent = `طاعات إضافية: +${s.extra}%`;
-      document.getElementById('sinBadge').textContent = `خصم الجوارح: -${s.penalty}%`;
-      document.getElementById('progressBar').style.width = s.finalScore + '%';
-
-      const opts = isFemale ? FEMALE_OPTS : MALE_OPTS;
-      document.getElementById('prayersList').innerHTML = PRAYERS.map(p => {
-        if (isFemale && day.excuse) {
-          return `<div class="card prayer-item done"><div class="p-name">${p.name}</div><div class="p-status">معفاة بعذر شرعي</div><div class="p-score">10%</div></div>`;
-        }
-        const idx = day.prayers[p.id];
-        const chosen = idx !== undefined && opts[idx];
-        return `
-          <div class="card prayer-item ${chosen ? 'done' : ''}" onclick="openPrayerSheet('${p.id}')">
-            <div>
-              <div class="p-name">${p.name}</div>
-              <div class="p-status">${chosen ? chosen.label : 'اضغط لتسجيل الأداء'}</div>
-            </div>
-            <div class="p-score ${chosen ? '' : 'empty'}">${chosen ? chosen.pct : '—'}</div>
-          </div>
-        `;
-      }).join('');
-
-      document.getElementById('adhkarGrid').innerHTML = ADHKAR_ITEMS.map(a => `
-        <button class="toggle-btn ${day.adhkar[a.id] ? 'active' : ''}" onclick="toggleBool('adhkar','${a.id}')">
-          <span class="t-title">${a.label}</span>
-          <span class="t-sub">${day.adhkar[a.id] ? '✓ تم (' + a.weight + '%)' : '+ ' + a.weight + '%'}</span>
-        </button>
-      `).join('');
-
-      document.getElementById('rawatibGrid').innerHTML = RAWATIB_ITEMS.map(r => `
-        <button class="toggle-btn ${day.rawatib[r.id] ? 'active' : ''}" onclick="toggleBool('rawatib','${r.id}')">
-          <span class="t-title">${r.label}</span>
-          <span class="t-sub">${day.rawatib[r.id] ? '✓ تم (' + r.weight + '%)' : '+ ' + r.weight + '%'}</span>
-        </button>
-      `).join('');
-
-      const allDeeds = [...DEFAULT_DEEDS, ...(day.customDeeds || [])];
-      document.getElementById('deedsChips').innerHTML = allDeeds.map(d => `
-        <button class="deed-chip ${day.deeds.includes(d) ? 'active' : ''}" onclick="toggleDeed('${d.replace(/'/g, "'")}')">
-          ${day.deeds.includes(d) ? '✓ ' : '+ '}${d}
-        </button>
-      `).join('');
-
-      document.getElementById('sin-major').textContent = day.sins.major || 0;
-      document.getElementById('sin-medium').textContent = day.sins.medium || 0;
-      document.getElementById('sin-minor').textContent = day.sins.minor || 0;
-      renderStats();
+      return { earned, total, pct: total ? Math.round((earned / total) * 100) : 0 };
     }
 
-    renderAll();
-    runDailyAutoSyncIfNeeded();
+    function renderDaily() {
+      const date = getActiveDate();
+      const rec = state.records[date] || {};
+      const container = document.getElementById("categories-container");
+      container.innerHTML = CATEGORIES.map(cat => `
+        <div class="card">
+          <div class="card-title">${cat.title}</div>
+          ${cat.items.map(it => {
+            const done = !!rec[it.id];
+            return `
+              <div class="task-item ${done ? 'done' : ''}" onclick="toggleTask('${it.id}')">
+                <div class="task-left">
+                  <div class="check-circle">${done ? '✓' : ''}</div>
+                  <span style="font-weight:600; font-size:0.92rem;">${it.label}</span>
+                </div>
+                <span class="weight-badge">${it.weight}%</span>
+              </div>
+            `;
+          }).join("")}
+        </div>
+      `).join("");
+
+      const { earned, total, pct } = calcDayScore(date);
+      document.getElementById("score-ring").style.setProperty("--pct", pct);
+      document.getElementById("score-pct").textContent = pct + "%";
+      document.getElementById("score-points").textContent = `${earned} / ${total}`;
+      document.getElementById("score-bar").style.width = pct + "%";
+      document.getElementById("score-remark").textContent =
+        pct >= 90 ? "ما شاء الله، يوم عامر بالطاعة والثبات!" :
+        pct >= 60 ? "أداء طيب، استكمل ما تبقى قبل نهاية يومك." :
+        "ابدأ بخطوة صادقة، فالقليل الدائم خير من الكثير المنقطع.";
+
+      document.getElementById("daily-note").value = state.notes[date] || "";
+    }
+
+    // Stats Rendering
+    function renderStats() {
+      const bars7 = document.getElementById("stats-7d-bars");
+      let sum = 0;
+      let html7 = "";
+      for (let i = 6; i >= 0; i--) {
+        const d = new Date();
+        d.setDate(d.getDate() - i);
+        const ds = d.toISOString().split("T")[0];
+        const { pct } = calcDayScore(ds);
+        sum += pct;
+        const label = ds.slice(5);
+        html7 += `
+          <div class="stat-row">
+            <div class="stat-label">${label}</div>
+            <div class="stat-bar-wrap"><div class="stat-bar-val" style="width:${pct}%;"></div></div>
+            <div style="width:38px; text-align:left; font-weight:700;">${pct}%</div>
+          </div>
+        `;
+      }
+      bars7.innerHTML = html7;
+      document.getElementById("avg-7d").textContent = Math.round(sum / 7) + "%";
+
+      const catBars = document.getElementById("stats-cat-bars");
+      catBars.innerHTML = CATEGORIES.map(cat => {
+        let earned = 0, possible = 0;
+        for (let i = 0; i < 7; i++) {
+          const d = new Date();
+          d.setDate(d.getDate() - i);
+          const ds = d.toISOString().split("T")[0];
+          const rec = state.records[ds] || {};
+          cat.items.forEach(it => {
+            possible += it.weight;
+            if (rec[it.id]) earned += it.weight;
+          });
+        }
+        const pct = possible ? Math.round((earned / possible) * 100) : 0;
+        return `
+          <div class="stat-row">
+            <div class="stat-label" style="width:120px;">${cat.title}</div>
+            <div class="stat-bar-wrap"><div class="stat-bar-val" style="width:${pct}%;"></div></div>
+            <div style="width:38px; text-align:left; font-weight:700;">${pct}%</div>
+          </div>
+        `;
+      }).join("");
+    }
+
+    // Navigation
+    function switchTab(tab) {
+      document.querySelectorAll(".view").forEach(v => v.classList.remove("active"));
+      document.querySelectorAll(".nav-btn").forEach(b => b.classList.remove("active"));
+      document.getElementById("view-" + tab).classList.add("active");
+      document.getElementById("nav-" + tab).classList.add("active");
+      if (tab === "stats") renderStats();
+    }
+
+    function hydrateProfileInputs() {
+      document.getElementById("acc-username").value = state.profile.username || "";
+      document.getElementById("acc-password").value = state.profile.password || "";
+      selectGender(state.profile.gender || "male");
+      updateHeaderProfile();
+    }
+
+    // Init
+    document.getElementById("selected-date").value = todayStr();
+    document.getElementById("selected-date").addEventListener("change", renderDaily);
+    document.getElementById("daily-note").addEventListener("input", (e) => {
+      state.notes[getActiveDate()] = e.target.value;
+      saveState();
+    });
+
+    applyTheme(state.theme || "emerald");
+    hydrateProfileInputs();
+    renderDaily();
+
+    if ("serviceWorker" in navigator) {
+      navigator.serviceWorker.register("./sw.js").catch(() => {});
+    }
   </script>
 </body>
 </html>
