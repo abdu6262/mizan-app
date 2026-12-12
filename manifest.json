@@ -1,10 +1,10 @@
 {
-  "name": "ميزان - المحاسبة اليومية",
+  "name": "ميزان - محاسبة النفس اليومية",
   "short_name": "ميزان",
-  "description": "تطبيق المحاسبة اليومية والتزكية ومتابعة العبادات والأعمال",
   "start_url": "./index.html",
   "display": "standalone",
-  "background_color": "#F8FAFC",
+  "orientation": "portrait",
+  "background_color": "#F3F6F5",
   "theme_color": "#0F766E",
   "dir": "rtl",
   "lang": "ar",
